@@ -2,3 +2,4 @@ CLAUDE.*
 /target
 config.toml
 *.db
+data/
