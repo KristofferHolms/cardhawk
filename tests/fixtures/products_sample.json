@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "createdAt": "2026-10-29T14:18:13+0100",
+  "products": [
+    {"idProduct":273532,"name":"Weedle [Multiply]","idCategory":51,"categoryName":"Pokémon Single","idExpansion":1585,"idMetacard":340471,"dateAdded":"0000-00-00 00:00:00"},
+    {"idProduct":918985,"name":"Mega Rayquaza ex [Roar of the Ruler | Storm Emeralda]","idCategory":51,"categoryName":"Pokémon Single","idExpansion":6704,"idMetacard":466225,"dateAdded":"0000-00-00 00:00:00"}
+  ]
+}
