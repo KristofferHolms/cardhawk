@@ -1,4 +1,5 @@
 mod cardmarket;
+mod db;
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -10,6 +11,9 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         cardmarket::fetch_price_guide(&client, cardmarket::POKEMON),
         cardmarket::fetch_products(&client, cardmarket::POKEMON)
     )?;
+
+    let mut conn = db::open("cardhawk.db")?;
+    db::replace_cardmarket(&mut conn, &guide, &products)?;
 
     println!(
         "Price guide {}: {} entries; catalog {}: {} products",
