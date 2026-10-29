@@ -37,6 +37,35 @@ pub struct Product {
     pub id_metacard: u32,
 }
 
+const BASE_URL: &str = "https://downloads.s3.cardmarket.com/productCatalog";
+
+pub const POKEMON: u32 = 6;
+
+pub async fn fetch_price_guide(
+    client: &reqwest::Client,
+    game: u32,
+) -> reqwest::Result<PriceGuideFile> {
+    client
+        .get(format!("{BASE_URL}/priceGuide/price_guide_{game}.json"))
+        .send()
+        .await?
+        .error_for_status()?
+        .json()
+        .await
+}
+
+pub async fn fetch_products(client: &reqwest::Client, game: u32) -> reqwest::Result<ProductFile> {
+    client
+        .get(format!(
+            "{BASE_URL}/productList/products_singles_{game}.json"
+        ))
+        .send()
+        .await?
+        .error_for_status()?
+        .json()
+        .await
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
