@@ -1,5 +1,6 @@
 mod cardmarket;
 mod db;
+mod tcgdex;
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
