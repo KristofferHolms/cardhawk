@@ -1,6 +1,7 @@
 mod cardmarket;
 mod config;
 mod db;
+mod ebay;
 mod matcher;
 mod money;
 mod tcgdex;

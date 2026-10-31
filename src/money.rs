@@ -3,10 +3,12 @@ use std::collections::HashMap;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Money {
     pub rates_to_dkk: HashMap<String, f64>,
     pub cardmarket_fee_pct: f64,
     pub resale_shipping_dkk: f64,
+    pub import_vat_pct: f64,
     pub min_discount_pct: f64,
     pub min_profit_dkk: f64,
 }
@@ -52,6 +54,16 @@ pub fn reference_eur(prices: &[(Option<f64>, Option<f64>)]) -> Option<f64> {
         .reduce(f64::min)
 }
 
+/// EU member states (ISO 3166-1 alpha-2). Goods from anywhere else pay import VAT.
+const EU: &[&str] = &[
+    "AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT",
+    "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK",
+];
+
+pub fn is_eu(country: &str) -> bool {
+    EU.contains(&country)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -61,6 +73,7 @@ mod tests {
             rates_to_dkk: HashMap::from([("EUR".into(), 7.46), ("USD".into(), 6.90)]),
             cardmarket_fee_pct: 5.0,
             resale_shipping_dkk: 20.0,
+            import_vat_pct: 25.0,
             min_discount_pct: 30.0,
             min_profit_dkk: 50.0,
         }

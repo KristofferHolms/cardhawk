@@ -10,6 +10,7 @@ min_profit_dkk = 50.0
 cardmarket_fee_pct = 5.0
 # What it cost you to ship a card to a Cardmarket buyer.
 resale_shipping_dkk = 20.0
+import_vat_pct = 25.0
 
 # DKK per unit of each currency. Fixed for now; live rates are on the roadmap.
 [money.rates_to_dkk]
