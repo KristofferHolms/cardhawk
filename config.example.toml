@@ -1,6 +1,14 @@
 # Copy to config.toml (git-ignored) and adjust.
 
 db_path = "cardhawk.db"
+[email]
+# SMTP login. For Gmail: smtp.gmail.com and an app password
+# (Google Account -> Security -> 2-Step Verification -> App passwords).
+smtp_host = "smtp.gmail.com"
+username = "you@gmail.com"
+password = "abcd efgh ijkl mnop"
+# Where alerts go.
+to = "you@gmail.com"
 [ebay]
 # Production keyset from https://developer.ebay.com/my/keys
 app_id = "YourName-cardhawk-PRD-0000000000-00000000"

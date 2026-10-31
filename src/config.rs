@@ -1,12 +1,14 @@
 use serde::Deserialize;
 
 use crate::ebay::EbayConfig;
+use crate::email::EmailConfig;
 use crate::money::Money;
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Config {
     pub db_path: String,
+    pub email: EmailConfig,
     pub ebay: EbayConfig,
     pub money: Money,
 }
