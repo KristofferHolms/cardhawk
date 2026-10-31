@@ -1,6 +1,10 @@
 # Copy to config.toml (git-ignored) and adjust.
 
 db_path = "cardhawk.db"
+[ebay]
+# Production keyset from https://developer.ebay.com/my/keys
+app_id = "YourName-cardhawk-PRD-0000000000-00000000"
+cert_id = "PRD-00000000000000000000000000000000"
 [money]
 # Alert only when a listing (price + shipping) is at least this far below the reference price...
 min_discount_pct = 30.0

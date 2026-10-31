@@ -18,6 +18,14 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         .timeout(std::time::Duration::from_secs(60))
         .build()?;
 
+    let token = ebay::token(&client, &config.ebay).await?;
+    let items = ebay::new_listings(&client, &token, None).await?;
+    println!(
+        "eBay: {} listings, newest {}",
+        items.len(),
+        items[0].item_creation_date
+    );
+
     let (guide, products) = tokio::try_join!(
         cardmarket::fetch_price_guide(&client, cardmarket::POKEMON),
         cardmarket::fetch_products(&client, cardmarket::POKEMON)
