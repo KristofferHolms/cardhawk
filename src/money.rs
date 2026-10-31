@@ -1,0 +1,112 @@
+use std::collections::HashMap;
+
+use serde::Deserialize;
+
+#[derive(Debug, Deserialize)]
+pub struct Money {
+    pub rates_to_dkk: HashMap<String, f64>,
+    pub cardmarket_fee_pct: f64,
+    pub resale_shipping_dkk: f64,
+    pub min_discount_pct: f64,
+    pub min_profit_dkk: f64,
+}
+
+#[derive(Debug, PartialEq)]
+pub struct Deal {
+    pub cost_dkk: f64,
+    pub reference_dkk: f64,
+    pub discount_pct: f64,
+    pub profit_dkk: f64,
+}
+
+impl Money {
+    pub fn to_dkk(&self, amount: f64, currency: &str) -> Option<f64> {
+        if currency == "DKK" {
+            return Some(amount);
+        }
+        self.rates_to_dkk.get(currency).map(|rate| amount * rate)
+    }
+
+    pub fn deal(&self, cost_dkk: f64, reference_dkk: f64) -> Option<Deal> {
+        let discount_pct = (1.0 - cost_dkk / reference_dkk) * 100.0;
+        let resale_dkk = reference_dkk * (1.0 - self.cardmarket_fee_pct / 100.0);
+        let profit_dkk = resale_dkk - self.resale_shipping_dkk - cost_dkk;
+
+        (discount_pct >= self.min_discount_pct && profit_dkk >= self.min_profit_dkk).then_some(
+            Deal {
+                cost_dkk,
+                reference_dkk,
+                discount_pct,
+                profit_dkk,
+            },
+        )
+    }
+}
+
+pub fn reference_eur(prices: &[(Option<f64>, Option<f64>)]) -> Option<f64> {
+    prices
+        .iter()
+        .flat_map(|&(trend, avg30)| [trend, avg30])
+        .flatten()
+        .filter(|&p| p > 0.0)
+        .reduce(f64::min)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn money() -> Money {
+        Money {
+            rates_to_dkk: HashMap::from([("EUR".into(), 7.46), ("USD".into(), 6.90)]),
+            cardmarket_fee_pct: 5.0,
+            resale_shipping_dkk: 20.0,
+            min_discount_pct: 30.0,
+            min_profit_dkk: 50.0,
+        }
+    }
+
+    fn close(a: f64, b: f64) -> bool {
+        (a - b).abs() < 0.01
+    }
+
+    #[test]
+    fn converts_currencies() {
+        let m = money();
+        assert_eq!(m.to_dkk(100.0, "DKK"), Some(100.0));
+        assert!(close(m.to_dkk(10.0, "USD").unwrap(), 69.0));
+        assert_eq!(m.to_dkk(10.0, "GBP"), None);
+    }
+
+    #[test]
+    fn underpriced_listing_is_a_deal() {
+        // Charizard ex 199/165: trend €339.51; listed at $200 + $10 shipping.
+        let m = money();
+        let reference = m.to_dkk(339.51, "EUR").unwrap(); // 2532.74
+        let cost = m.to_dkk(210.0, "USD").unwrap(); // 1449.00
+        let deal = m.deal(cost, reference).unwrap();
+        assert!(close(deal.discount_pct, 42.79), "{deal:?}");
+        // 2532.74 * 0.95 - 20 - 1449
+        assert!(close(deal.profit_dkk, 937.11), "{deal:?}");
+    }
+
+    #[test]
+    fn small_discount_is_not_a_deal() {
+        assert_eq!(money().deal(2000.0, 2532.74), None); // 21% below
+    }
+
+    #[test]
+    fn cheap_card_with_no_real_profit_is_not_a_deal() {
+        // 66% below reference, but fee and shipping eat everything.
+        assert_eq!(money().deal(5.0, 14.92), None);
+    }
+
+    #[test]
+    fn reference_is_lowest_known_price() {
+        // Base Set Charizard: unlimited and shadowless products.
+        let prices = [(Some(497.57), Some(435.41)), (Some(3843.13), None)];
+        assert_eq!(reference_eur(&prices), Some(435.41));
+        assert_eq!(reference_eur(&[(None, Some(0.0))]), None);
+        assert_eq!(reference_eur(&[]), None);
+    }
+}

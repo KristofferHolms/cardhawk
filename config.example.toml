@@ -1,0 +1,18 @@
+# Copy to config.toml (git-ignored) and adjust.
+
+db_path = "cardhawk.db"
+[money]
+# Alert only when a listing (price + shipping) is at least this far below the reference price...
+min_discount_pct = 30.0
+# ...and the estimated profit after resale costs is at least this much.
+min_profit_dkk = 50.0
+# Cardmarket seller fee is percent (check your account type).
+cardmarket_fee_pct = 5.0
+# What it cost you to ship a card to a Cardmarket buyer.
+resale_shipping_dkk = 20.0
+
+# DKK per unit of each currency. Fixed for now; live rates are on the roadmap.
+[money.rates_to_dkk]
+EUR = 7.46
+USD = 6.90
+GBP = 8.70
