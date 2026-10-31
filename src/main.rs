@@ -1,5 +1,6 @@
 mod cardmarket;
 mod db;
+mod matcher;
 mod tcgdex;
 
 #[tokio::main(flavor = "current_thread")]
