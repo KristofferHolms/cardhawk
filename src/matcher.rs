@@ -47,9 +47,11 @@ const REJECT_WORDS: &[&str] = &[
     "jpn",
     "korean",
     "kr",
+    "kor",
     "chinese",
     "chn",
     "german",
+    "deu",
     "deutsch",
     "french",
     "italian",
@@ -97,7 +99,7 @@ pub fn pick<'a>(title: &str, candidates: &'a [Candidate]) -> Vec<&'a Candidate> 
     let title = normalize(title);
     let named: Vec<&Candidate> = candidates
         .iter()
-        .filter(|c| title.contains(&normalize(&c.name)))
+        .filter(|c| title.contains(&normalize(&c.name)) && !is_wrong_reprint(&title, c))
         .collect();
     let Some(longest) = named.iter().map(|c| c.name.len()).max() else {
         return Vec::new();
@@ -110,6 +112,10 @@ pub fn pick<'a>(title: &str, candidates: &'a [Candidate]) -> Vec<&'a Candidate> 
         return Vec::new();
     }
     best
+}
+
+fn is_wrong_reprint(title: &str, c: &Candidate) -> bool {
+    title.contains(" celebrations ") && !c.set_name.contains("Celebrations")
 }
 
 fn normalize(s: &str) -> String {
@@ -292,5 +298,74 @@ mod tests {
         assert_eq!(normalize("Farfetch'd"), " farfetch d ");
         assert_eq!(normalize("Charizard-GX"), " charizard gx ");
         assert_eq!(normalize("  Pokémon   151 "), " pokemon 151 ");
+    }
+    #[test]
+    fn celebrations_reprint_does_not_match_vintage_card() {
+        let ten_of_102 = [Candidate {
+            card_id: "base1-10".into(),
+            name: "Mewtwo".into(),
+            set_name: "Base Set".into(),
+            id_product: 273705,
+        }];
+        // Real eBay title.
+        let title = "The Pokémon Company Pokemon TCG Mewtwo 010/102 Celebrations Holo Rare";
+        assert!(pick(title, &ten_of_102).is_empty());
+        assert_eq!(picked("Mewtwo 10/102 Base Set Holo", &ten_of_102), [273705]);
+    }
+
+    #[test]
+    fn real_ebay_titles() {
+        // From tests/fixtures/ebay_search.json (eBay US, 2026-10-31).
+        let rejected = [
+            (
+                "Flapple Vmax - 082/070 - s5I - Hyper Rare - KOR Korean Pokemon Card",
+                "kor",
+            ),
+            (
+                "Pokemon TCG Card BATTLE STYLES 136/163 Deu Excellent from 2021 Reverse Holo",
+                "deu",
+            ),
+            (
+                "Pokemon TCG PSA 9 Leafeon VMAX 205/203 Evolving Skies Alt Art Secret Holo",
+                "psa",
+            ),
+            (
+                "REVERSE HOLO 4x Luminous Energy x4 - SV02: PAL - 191/193 - Pokemon TCG Playset",
+                "quantity",
+            ),
+            (
+                "【PSA 10】 Charizard R :1ED [BW6 012/059] Freeze Bolt Pokemon from Japan",
+                "psa",
+            ),
+        ];
+        for (title, reason) in rejected {
+            assert_eq!(rejection(title), Some(reason), "{title}");
+        }
+        let numbered = [
+            (
+                "ALAKAZAM SPIRIT LINK 90/124 POKEMON FATES COLLIDE LP",
+                n("90", 124),
+            ),
+            (
+                "2026 POKEMON MEOWSTIC CHAOS RISING 037/086 ME04 NM FREE S&H",
+                n("037", 86),
+            ),
+            (
+                "Pokemon TCG: Arceus LV.X #95/99 Diamond & Pearl Platinum 2009 Holo Rare, LP",
+                n("95", 99),
+            ),
+            (
+                "Alolan Rattata 76/149 SM Base Set Reverse Holofoil Pokemon TCG LP",
+                n("76", 149),
+            ),
+            (
+                "Basic Psychic Energy 021 SVE: Scarlet & Viole... Reverse Holofoil Pokemon TCG LP",
+                None,
+            ),
+        ];
+        for (title, expected) in numbered {
+            assert_eq!(rejection(title), None, "{title}");
+            assert_eq!(card_number(title), expected, "{title}");
+        }
     }
 }
