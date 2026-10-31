@@ -1,25 +1,42 @@
 use rusqlite::{Connection, params};
+use std::collections::HashSet;
 
 use crate::cardmarket::{PriceGuideFile, ProductFile};
+use crate::tcgdex::{Card, Set};
 
 pub fn open(path: &str) -> rusqlite::Result<Connection> {
     let conn = Connection::open(path)?;
     conn.execute_batch(
         "CREATE TABLE IF NOT EXISTS cm_products (
-      id_product    INTEGER PRIMARY KEY,
-      name          TEXT NOT NULL,
-      id_expansion  INTEGER NOT NULL,
-      id_metacard   INTEGER NOT NULL
-    );
-    CREATE TABLE IF NOT EXISTS cm_prices (
-      id_product  INTEGER PRIMARY KEY,
-      avg         REAL,
-      low         REAL,
-      trend       REAL,
-      avg7        REAL,
-      avg30       REAL,
-      trend_holo  REAL
-    );",
+                id_product      INTEGER PRIMARY KEY,
+                name            TEXT NOT NULL,
+                id_expansion    INTEGER NOT NULL,
+                id_metacard     INTEGER NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS cm_prices (
+                id_product      INTEGER PRIMARY KEY,
+                avg             REAL,
+                low             REAL,
+                trend           REAL,
+                avg7            REAL,
+                avg30           REAL,
+                trend_holo      REAL
+            );
+            CREATE TABLE IF NOT EXISTS tcgdex_sets (
+                id              TEXT PRIMARY KEY,
+                name            TEXT NOT NULL,
+                abbrev          TEXT,
+                official_count  INTEGER NOT NULL
+            );
+            CREATE TABLE IF NOT EXISTS tcgdex_cards (
+                card_id         TEXT NOT NULL,
+                set_id          TEXT NOT NULL,
+                local_id        TEXT NOT NULL,
+                name            TEXT NOT NULL,
+                id_product      INTEGER NOT NULL,
+                PRIMARY KEY     (card_id, id_product)
+            )
+    ",
     )?;
     Ok(conn)
 }
@@ -57,6 +74,39 @@ pub fn replace_cardmarket(
     tx.commit()
 }
 
+pub fn tcgdex_set_ids(conn: &Connection) -> rusqlite::Result<HashSet<String>> {
+    let mut stmt = conn.prepare("SELECT id FROM tcgdex_sets")?;
+    stmt.query_map([], |r| r.get(0))?.collect()
+}
+
+pub fn insert_tcgdex_set(conn: &mut Connection, set: &Set, cards: &[Card]) -> rusqlite::Result<()> {
+    let tx = conn.transaction()?;
+    tx.execute("DELETE FROM tcgdex_cards WHERE set_id = ?1", [&set.id])?;
+    tx.execute(
+        "INSERT OR REPLACE INTO tcgdex_sets (id, name, abbrev, official_count)
+         VALUES (?1, ?2, ?3, ?4)",
+        params![set.id, set.name, set.abbrev(), set.card_count.official],
+    )?;
+    {
+        let mut stmt = tx.prepare(
+            "INSERT INTO tcgdex_cards (card_id, set_id, local_id, name, id_product)
+             VALUES (?1, ?2, ?3, ?4, ?5)",
+        )?;
+        for card in cards {
+            for id_product in card.cardmarket_ids() {
+                stmt.execute(params![
+                    card.id,
+                    set.id,
+                    card.local_id,
+                    card.name,
+                    id_product
+                ])?;
+            }
+        }
+    }
+    tx.commit()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -88,5 +138,30 @@ mod tests {
             )
             .unwrap();
         assert_eq!(trend, Some(270.03));
+    }
+    #[test]
+    fn tcgdex_set_insert_is_idempotent() {
+        let set: Set =
+            serde_json::from_str(include_str!("../tests/fixtures/tcgdex_set_sv03.5.json")).unwrap();
+        let cards: Vec<Card> = vec![
+            serde_json::from_str(include_str!("../tests/fixtures/tcgdex_card_base1-4.json"))
+                .unwrap(),
+            serde_json::from_str(include_str!("../tests/fixtures/tcgdex_card_np-1.json")).unwrap(),
+        ];
+        let mut conn = open(":memory:").unwrap();
+
+        insert_tcgdex_set(&mut conn, &set, &cards).unwrap();
+        insert_tcgdex_set(&mut conn, &set, &cards).unwrap();
+
+        // Charizard has two Cardmarket ids; Kyogre ex has none.
+        assert_eq!(count(&conn, "tcgdex_cards"), 2);
+        assert_eq!(
+            tcgdex_set_ids(&conn).unwrap(),
+            HashSet::from(["sv03.5".to_string()])
+        );
+        let abbrev: Option<String> = conn
+            .query_row("SELECT abbrev FROM tcgdex_sets", [], |r| r.get(0))
+            .unwrap();
+        assert_eq!(abbrev.as_deref(), Some("MEW"));
     }
 }
