@@ -23,6 +23,74 @@ pub fn card_number(title: &str) -> Option<CardNumber<'_>> {
     None
 }
 
+const REJECT_WORDS: &[&str] = &[
+    // graded
+    "graded",
+    "slab",
+    "slabbed",
+    // more than one card, or the buyer picks one
+    "lot",
+    "lots",
+    "bundle",
+    "bulk",
+    "playset",
+    "choose",
+    "pick",
+    "random",
+    "mystery",
+    // not english
+    "japanese",
+    "japan",
+    "jp",
+    "jpn",
+    "korean",
+    "kr",
+    "chinese",
+    "chn",
+    "german",
+    "deutsch",
+    "french",
+    "italian",
+    "spanish",
+    "portuguese",
+    "thai",
+    "indonesian",
+    // not a real card
+    "proxy",
+    "custom",
+    "orica",
+    "replica",
+    "code",
+];
+
+const GRADES: &[&str] = &["psa", "bgs", "cgc", "sgc", "beckett"];
+
+pub fn rejection(title: &str) -> Option<&'static str> {
+    let lower = title.to_lowercase();
+    for word in lower.split(|c: char| !c.is_alphanumeric()) {
+        if let Some(w) = REJECT_WORDS.iter().find(|w| **w == word) {
+            return Some(w);
+        }
+        if let Some(g) = GRADES.iter().find(|g| {
+            word.strip_prefix(**g)
+                .is_some_and(|rest| rest.bytes().all(|b| b.is_ascii_digit()))
+        }) {
+            return Some(g);
+        }
+        if is_multi_quantity(word) {
+            return Some("quantity");
+        }
+    }
+    None
+}
+
+fn is_multi_quantity(word: &str) -> bool {
+    word.strip_prefix('x')
+        .or_else(|| word.strip_suffix('x'))
+        .and_then(|n| n.parse::<u32>().ok())
+        .is_some_and(|n| n > 1)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -72,6 +140,36 @@ mod tests {
             "Mew ex Paldean Fates",
         ] {
             assert_eq!(card_number(title), None, "{title}");
+        }
+    }
+    #[test]
+    fn rejects_graded_lots_foreign_and_fakes() {
+        let cases = [
+            ("Charizard ex 199/165 Pokemon 151 PSA 10 Gem Mint", "psa"),
+            ("Umbreon VMAX 215/203 BGS9.5 Evolving Skies", "bgs"),
+            ("CGC 9.5 Pikachu ex 238/191", "cgc"),
+            ("Pokemon card lot 50 cards holo rares", "lot"),
+            ("Japanese Charizard ex 201/165 SV2a", "japanese"),
+            ("Pikachu 027/185 Vivid Voltage x4 Playset", "quantity"),
+            ("Choose your card Evolving Skies holo", "choose"),
+            ("Custom Charizard Gold Card", "custom"),
+        ];
+        for (title, reason) in cases {
+            assert_eq!(rejection(title), Some(reason), "{title}");
+        }
+    }
+
+    #[test]
+    fn keeps_raw_english_singles() {
+        for title in [
+            "Lotad 070/193 Paldea Evolved Reverse Holo",
+            "Fan Rotom 153/195 Silver Tempest",
+            "Metal Energy 019/030 Trainer Kit",
+            "Prime Catcher 157/162 ACE SPEC Temporal Forces",
+            "Psyduck 054/165 Pokémon 151",
+            "1x Charizard ex 199/165 Pokemon 151 English NM",
+        ] {
+            assert_eq!(rejection(title), None, "{title}");
         }
     }
 }
