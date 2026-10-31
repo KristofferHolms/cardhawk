@@ -1,4 +1,4 @@
-use rusqlite::{Connection, params};
+use rusqlite::{Connection, OptionalExtension, params};
 use std::collections::HashSet;
 
 use crate::cardmarket::{PriceGuideFile, ProductFile};
@@ -139,6 +139,24 @@ pub fn cards_by_number(
     .collect()
 }
 
+pub fn trend_and_avg30(
+    conn: &Connection,
+    ids: impl IntoIterator<Item = u32>,
+) -> rusqlite::Result<Vec<(Option<f64>, Option<f64>)>> {
+    let mut stmt =
+        conn.prepare_cached("SELECT trend, avg30 FROM cm_prices WHERE id_product = ?1")?;
+    let mut out = Vec::new();
+    for id in ids {
+        if let Some(row) = stmt
+            .query_row([id], |r| Ok((r.get(0)?, r.get(1)?)))
+            .optional()?
+        {
+            out.push(row);
+        }
+    }
+    Ok(out)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -217,5 +235,18 @@ mod tests {
         );
         assert!(cards_by_number(&conn, "4", 102).unwrap().is_empty());
         assert!(cards_by_number(&conn, "40", 165).unwrap().is_empty());
+    }
+    #[test]
+    fn looks_up_prices_and_skips_unknown_products() {
+        let guide: PriceGuideFile =
+            serde_json::from_str(include_str!("../tests/fixtures/price_guide_sample.json"))
+                .unwrap();
+        let products: ProductFile =
+            serde_json::from_str(include_str!("../tests/fixtures/products_sample.json")).unwrap();
+        let mut conn = open(":memory:").unwrap();
+        replace_cardmarket(&mut conn, &guide, &products).unwrap();
+
+        let prices = trend_and_avg30(&conn, [271439, 999]).unwrap();
+        assert_eq!(prices, [(Some(270.03), None)]);
     }
 }
