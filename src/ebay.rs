@@ -50,7 +50,7 @@ pub async fn new_listings(
     let mut request = client.get(SEARCH_URL).query(&[
         ("q", "pokemon"),
         ("category_ids", POKEMON_SINGLES),
-        ("filter", "deliveryCountry:DK"),
+        ("filter", "deliveryCountry:DK,buyingOptions:{FIXED_PRICE}"),
         ("sort", "newlyListed"),
         ("limit", PAGE_SIZE),
     ]);
@@ -103,9 +103,7 @@ pub struct Item {
     pub item_web_url: String,
     pub item_location: Option<Location>,
     #[serde(default)]
-    pub buying_options: Vec<String>,
     pub item_creation_date: String,
-    pub item_end_date: Option<String>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -132,10 +130,6 @@ impl Amount {
 }
 
 impl Item {
-    pub fn is_auction(&self) -> bool {
-        self.buying_options.iter().any(|o| o == "AUCTION")
-    }
-
     pub fn cost_dkk(&self, money: &Money) -> Option<f64> {
         let shipping = self.shipping_options.first()?.shipping_cost.as_ref()?;
         let total = self.price.to_dkk(money)? + shipping.to_dkk(money)?;
@@ -174,7 +168,6 @@ mod tests {
         assert!(first.title.starts_with("Flapple Vmax - 082/070"));
         assert_eq!(first.price.value, "74.75");
         assert_eq!(first.price.currency, "DKK");
-        assert!(!first.is_auction());
     }
 
     #[test]

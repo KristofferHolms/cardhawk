@@ -99,7 +99,11 @@ pub fn pick<'a>(title: &str, candidates: &'a [Candidate]) -> Vec<&'a Candidate> 
     let title = normalize(title);
     let named: Vec<&Candidate> = candidates
         .iter()
-        .filter(|c| title.contains(&normalize(&c.name)) && !is_wrong_reprint(&title, c))
+        .filter(|c| {
+            title.contains(&normalize(&c.name))
+                && same_card(&c.name, &c.cm_name)
+                && !is_wrong_reprint(&title, c)
+        })
         .collect();
     let Some(longest) = named.iter().map(|c| c.name.len()).max() else {
         return Vec::new();
@@ -112,6 +116,23 @@ pub fn pick<'a>(title: &str, candidates: &'a [Candidate]) -> Vec<&'a Candidate> 
         return Vec::new();
     }
     best
+}
+
+const HARMLESS_EXTRAS: &[&str] = &["lv", "delta", "species", "basic"];
+
+fn same_card(tcgdex_name: &str, cardmarket_name: &str) -> bool {
+    let cm = match cardmarket_name.rfind(" [") {
+        Some(i) if cardmarket_name.ends_with(']') => &cardmarket_name[..i],
+        _ => cardmarket_name,
+    };
+    let (ours, theirs) = (normalize(tcgdex_name), normalize(cm));
+    let ours: Vec<&str> = ours.split_whitespace().collect();
+    let theirs: Vec<&str> = theirs.split_whitespace().collect();
+
+    ours.iter().all(|w| theirs.contains(w))
+        && theirs.iter().all(|w| {
+            ours.contains(w) || HARMLESS_EXTRAS.contains(w) || w.bytes().all(|b| b.is_ascii_digit())
+        })
 }
 
 fn is_wrong_reprint(title: &str, c: &Candidate) -> bool {
@@ -225,6 +246,7 @@ mod tests {
             name: name.into(),
             set_name: String::new(),
             id_product,
+            cm_name: name.into(),
         }
     }
 
@@ -306,6 +328,7 @@ mod tests {
             name: "Mewtwo".into(),
             set_name: "Base Set".into(),
             id_product: 273705,
+            cm_name: "Mewtwo [Psychic | Barrier]".into(),
         }];
         // Real eBay title.
         let title = "The Pokémon Company Pokemon TCG Mewtwo 010/102 Celebrations Holo Rare";
@@ -367,5 +390,36 @@ mod tests {
             assert_eq!(rejection(title), None, "{title}");
             assert_eq!(card_number(title), expected, "{title}");
         }
+    }
+    #[test]
+    fn same_card_allows_harmless_extras_only() {
+        // All real TCGdex → Cardmarket pairs from our database.
+        assert!(same_card(
+            "Charizard",
+            "Charizard [Energy Burn | Fire Spin]"
+        ));
+        assert!(same_card(
+            "Skarmory",
+            "Skarmory Lv.31 [Air Crash | Steel Wing]"
+        ));
+        assert!(same_card(
+            "Ambipom G",
+            "Ambipom [G] Lv.40 [Tail Code | Snap Attack]"
+        ));
+        assert!(same_card(
+            "Nidoqueen δ",
+            "Nidoqueen δ Delta Species [Invitation | Vengeance]"
+        ));
+        assert!(same_card("Lightning Energy", "Basic Lightning Energy"));
+
+        assert!(!same_card("Snorlax", "Snorlax VMAX [G-Max Fall]"));
+        assert!(!same_card(
+            "Kabuto",
+            "Kabutops Lv.56 [Primal Shell | Chop Up]"
+        ));
+        assert!(!same_card(
+            "Magmortar",
+            "Magmortar LV.X [Torrid Wave | Flame Buster]"
+        ));
     }
 }

@@ -45,13 +45,20 @@ impl Money {
     }
 }
 
+const MAX_PRICE_SPREAD: f64 = 2.0;
+
 pub fn reference_eur(prices: &[(Option<f64>, Option<f64>)]) -> Option<f64> {
-    prices
-        .iter()
-        .flat_map(|&(trend, avg30)| [trend, avg30])
-        .flatten()
-        .filter(|&p| p > 0.0)
-        .reduce(f64::min)
+    let mut lowest: Option<f64> = None;
+    for &(trend, avg30) in prices {
+        let trend = trend.filter(|&p| p > 0.0)?;
+        let avg30 = avg30.filter(|&p| p > 0.0)?;
+        if trend > MAX_PRICE_SPREAD * avg30 || avg30 > MAX_PRICE_SPREAD * trend {
+            return None;
+        }
+        let low = trend.min(avg30);
+        lowest = Some(lowest.map_or(low, |l| l.min(low)));
+    }
+    lowest
 }
 
 /// EU member states (ISO 3166-1 alpha-2). Goods from anywhere else pay import VAT.
@@ -117,8 +124,19 @@ mod tests {
     #[test]
     fn reference_is_lowest_known_price() {
         // Base Set Charizard: unlimited and shadowless products.
-        let prices = [(Some(497.57), Some(435.41)), (Some(3843.13), None)];
+        let prices = [(Some(497.57), Some(435.41)), (Some(3843.13), Some(3500.0))];
         assert_eq!(reference_eur(&prices), Some(435.41));
+    }
+
+    #[test]
+    fn reference_gives_up_on_missing_or_disagreeing_prices() {
+        // Real: Mew 29/124 Fates Collide, trend €114.46 but avg30 €49.56.
+        assert_eq!(reference_eur(&[(Some(114.46), Some(49.56))]), None);
+        // One product without a 30-day average spoils the whole card.
+        assert_eq!(
+            reference_eur(&[(Some(497.57), Some(435.41)), (Some(3843.13), None)]),
+            None
+        );
         assert_eq!(reference_eur(&[(None, Some(0.0))]), None);
         assert_eq!(reference_eur(&[]), None);
     }

@@ -24,7 +24,6 @@ pub struct PriceGuide {
 #[derive(Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ProductFile {
-    pub created_at: String,
     pub products: Vec<Product>,
 }
 

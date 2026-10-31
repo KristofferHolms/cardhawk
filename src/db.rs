@@ -35,6 +35,14 @@ pub fn open(path: &str) -> rusqlite::Result<Connection> {
                 name            TEXT NOT NULL,
                 id_product      INTEGER NOT NULL,
                 PRIMARY KEY     (card_id, id_product)
+            );
+            CREATE INDEX IF NOT EXISTS tcgdex_cards_product ON tcgdex_cards (id_product);
+            CREATE TABLE IF NOT EXISTS alerted (
+                item_id         TEXT PRIMARY KEY
+            );
+            CREATE TABLE IF NOT EXISTS state (
+                key             TEXT PRIMARY KEY,
+                value           TEXT NOT NULL
             )
     ",
     )?;
@@ -113,6 +121,7 @@ pub struct Candidate {
     pub name: String,
     pub set_name: String,
     pub id_product: u32,
+    pub cm_name: String,
 }
 
 /// Cards whose set has `total` official cards and whose number equals `number`,
@@ -123,10 +132,15 @@ pub fn cards_by_number(
     total: u32,
 ) -> rusqlite::Result<Vec<Candidate>> {
     let mut stmt = conn.prepare_cached(
-        "SELECT c.card_id, c.name, s.name, c.id_product
-        FROM tcgdex_cards c JOIN tcgdex_sets s ON s.id = c.set_id
+        "SELECT c.card_id, c.name, s.name, c.id_product, p.name
+        FROM tcgdex_cards c
+        JOIN tcgdex_sets s ON s.id = c.set_id
+        JOIN cm_products p ON p.id_product = c.id_product
         WHERE s.official_count = ?2
-        AND ltrim(upper(c.local_id), '0') = ltrim(upper(?1), '0')",
+        AND ltrim(upper(c.local_id), '0') = ltrim(upper(?1), '0')
+        -- A product mapped to several cards can't tell us which card it prices.
+        AND (SELECT COUNT(DISTINCT x.card_id) FROM tcgdex_cards x
+             WHERE x.id_product = c.id_product) = 1",
     )?;
     stmt.query_map(params![number, total], |r| {
         Ok(Candidate {
@@ -134,6 +148,7 @@ pub fn cards_by_number(
             name: r.get(1)?,
             set_name: r.get(2)?,
             id_product: r.get(3)?,
+            cm_name: r.get(4)?,
         })
     })?
     .collect()
@@ -155,6 +170,31 @@ pub fn trend_and_avg30(
         }
     }
     Ok(out)
+}
+
+pub fn was_alerted(conn: &Connection, item_id: &str) -> rusqlite::Result<bool> {
+    conn.prepare_cached("SELECT 1 FROM alerted WHERE item_id = ?1")?
+        .exists([item_id])
+}
+
+pub fn mark_alerted(conn: &Connection, item_id: &str) -> rusqlite::Result<()> {
+    conn.execute(
+        "INSERT OR IGNORE INTO alerted (item_id) VALUES (?1)",
+        [item_id],
+    )?;
+    Ok(())
+}
+
+pub fn get_state(conn: &Connection, key: &str) -> rusqlite::Result<Option<String>> {
+    conn.query_row("SELECT value FROM state WHERE key = ?1", [key], |r| {
+        r.get(0)
+    })
+    .optional()
+}
+
+pub fn set_state(conn: &Connection, key: &str, value: &str) -> rusqlite::Result<()> {
+    conn.execute("INSERT INTO state (key, value) VALUES (?1, ?2) ON CONFLICT (key) DO UPDATE SET value = excluded.value", [key, value],)?;
+    Ok(())
 }
 
 #[cfg(test)]
@@ -225,6 +265,17 @@ mod tests {
         let mut conn = open(":memory:").unwrap();
         insert_tcgdex_set(&mut conn, &set, &cards).unwrap();
 
+        let guide: PriceGuideFile =
+            serde_json::from_str(r#"{"createdAt": "x", "priceGuides": []}"#).unwrap();
+        let products: ProductFile = serde_json::from_str(
+        r#"{"createdAt": "x", "products": [
+            {"idProduct": 273699, "name": "Charizard [Energy Burn | Fire Spin]", "idExpansion": 1523, "idMetacard": 1},
+            {"idProduct": 660224, "name": "Charizard [Energy Burn | Fire Spin]", "idExpansion": 1523, "idMetacard": 1}
+        ]}"#,
+    )
+    .unwrap();
+        replace_cardmarket(&mut conn, &guide, &products).unwrap();
+
         // Charizard (local id "4") stored under a set with 165 official cards.
         let found = cards_by_number(&conn, "004", 165).unwrap();
         assert_eq!(found.len(), 2); // two Cardmarket products
@@ -248,5 +299,18 @@ mod tests {
 
         let prices = trend_and_avg30(&conn, [271439, 999]).unwrap();
         assert_eq!(prices, [(Some(270.03), None)]);
+    }
+    #[test]
+    fn remembers_alerts_and_state() {
+        let conn = open(":memory:").unwrap();
+        assert!(!was_alerted(&conn, "v1|1|0").unwrap());
+        mark_alerted(&conn, "v1|1|0").unwrap();
+        mark_alerted(&conn, "v1|1|0").unwrap(); // no error on repeat
+        assert!(was_alerted(&conn, "v1|1|0").unwrap());
+
+        assert_eq!(get_state(&conn, "k").unwrap(), None);
+        set_state(&conn, "k", "a").unwrap();
+        set_state(&conn, "k", "b").unwrap();
+        assert_eq!(get_state(&conn, "k").unwrap().as_deref(), Some("b"));
     }
 }
