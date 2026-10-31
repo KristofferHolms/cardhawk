@@ -3,6 +3,7 @@ mod config;
 mod db;
 mod deal;
 mod ebay;
+mod email;
 mod matcher;
 mod money;
 mod tcgdex;
@@ -51,17 +52,15 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let alerts = deal::find_deals(&conn, &config.money, &items)?;
     for a in &alerts {
-        println!(
-            "DEAL {:.0}% below, ~{:.0} DKK profit: {} ({}) | {:.0} DKK vs ref {:.0} DKK | {}",
-            a.deal.discount_pct,
-            a.deal.profit_dkk,
-            a.card.name,
-            a.card.set_name,
-            a.deal.cost_dkk,
-            a.deal.reference_dkk,
-            a.item.item_web_url,
-        );
-        db::mark_alerted(&conn, &a.item.item_id)?;
+        if !alerts.is_empty() {
+            let body = email::deals_body(&alerts);
+            print!("{body}");
+            email::send(&config.email, &email::deals_subject(&alerts), body).await?;
+            // Only after the email went out: a failed send retries next run.
+            for a in &alerts {
+                db::mark_alerted(&conn, &a.item.item_id)?;
+            }
+        }
     }
     if let Some(newest) = items.first() {
         db::set_state(&conn, "ebay_since", &newest.item_creation_date)?;

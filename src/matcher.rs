@@ -65,6 +65,11 @@ const REJECT_WORDS: &[&str] = &[
     "orica",
     "replica",
     "code",
+    // Condition too poor
+    "damaged",
+    "dmg",
+    "creased",
+    "poor",
 ];
 
 const GRADES: &[&str] = &["psa", "bgs", "cgc", "sgc", "beckett"];
@@ -221,6 +226,10 @@ mod tests {
             ("Pikachu 027/185 Vivid Voltage x4 Playset", "quantity"),
             ("Choose your card Evolving Skies holo", "choose"),
             ("Custom Charizard Gold Card", "custom"),
+            (
+                "Umbreon VMAX 215/203 Evolving Skies DAMAGED crease",
+                "damaged",
+            ),
         ];
         for (title, reason) in cases {
             assert_eq!(rejection(title), Some(reason), "{title}");
