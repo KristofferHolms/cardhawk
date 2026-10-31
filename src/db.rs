@@ -107,6 +107,38 @@ pub fn insert_tcgdex_set(conn: &mut Connection, set: &Set, cards: &[Card]) -> ru
     tx.commit()
 }
 
+#[derive(Debug, Clone)]
+pub struct Candidate {
+    pub card_id: String,
+    pub name: String,
+    pub set_name: String,
+    pub id_product: u32,
+}
+
+/// Cards whose set has `total` official cards and whose number equals `number`,
+/// ignoring case and leading zeros
+pub fn cards_by_number(
+    conn: &Connection,
+    number: &str,
+    total: u32,
+) -> rusqlite::Result<Vec<Candidate>> {
+    let mut stmt = conn.prepare_cached(
+        "SELECT c.card_id, c.name, s.name, c.id_product
+        FROM tcgdex_cards c JOIN tcgdex_sets s ON s.id = c.set_id
+        WHERE s.official_count = ?2
+        AND ltrim(upper(c.local_id), '0') = ltrim(upper(?1), '0')",
+    )?;
+    stmt.query_map(params![number, total], |r| {
+        Ok(Candidate {
+            card_id: r.get(0)?,
+            name: r.get(1)?,
+            set_name: r.get(2)?,
+            id_product: r.get(3)?,
+        })
+    })?
+    .collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -163,5 +195,27 @@ mod tests {
             .query_row("SELECT abbrev FROM tcgdex_sets", [], |r| r.get(0))
             .unwrap();
         assert_eq!(abbrev.as_deref(), Some("MEW"));
+    }
+    #[test]
+    fn finds_cards_by_number_ignoring_zeros_and_case() {
+        let set: Set =
+            serde_json::from_str(include_str!("../tests/fixtures/tcgdex_set_sv03.5.json")).unwrap();
+        let cards: Vec<Card> = vec![
+            serde_json::from_str(include_str!("../tests/fixtures/tcgdex_card_base1-4.json"))
+                .unwrap(),
+        ];
+        let mut conn = open(":memory:").unwrap();
+        insert_tcgdex_set(&mut conn, &set, &cards).unwrap();
+
+        // Charizard (local id "4") stored under a set with 165 official cards.
+        let found = cards_by_number(&conn, "004", 165).unwrap();
+        assert_eq!(found.len(), 2); // two Cardmarket products
+        assert!(
+            found
+                .iter()
+                .all(|c| c.name == "Charizard" && c.set_name == "151")
+        );
+        assert!(cards_by_number(&conn, "4", 102).unwrap().is_empty());
+        assert!(cards_by_number(&conn, "40", 165).unwrap().is_empty());
     }
 }
