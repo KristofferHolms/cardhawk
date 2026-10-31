@@ -51,17 +51,16 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let items = ebay::new_listings(&client, &token, since.as_deref()).await?;
 
     let alerts = deal::find_deals(&conn, &config.money, &items)?;
-    for a in &alerts {
-        if !alerts.is_empty() {
-            let body = email::deals_body(&alerts);
-            print!("{body}");
-            email::send(&config.email, &email::deals_subject(&alerts), body).await?;
-            // Only after the email went out: a failed send retries next run.
-            for a in &alerts {
-                db::mark_alerted(&conn, &a.item.item_id)?;
-            }
+    if !alerts.is_empty() {
+        let body = email::deals_body(&alerts);
+        print!("{body}");
+        email::send(&config.email, &email::deals_subject(&alerts), body).await?;
+        // Only after the email went out: a failed send retries next run.
+        for a in &alerts {
+            db::mark_alerted(&conn, &a.item.item_id)?;
         }
     }
+
     if let Some(newest) = items.first() {
         db::set_state(&conn, "ebay_since", &newest.item_creation_date)?;
     }
