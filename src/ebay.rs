@@ -69,7 +69,13 @@ pub async fn new_listings(
             None => break,
         }
     }
+    dedup_by_id(&mut items);
     Ok(items)
+}
+
+fn dedup_by_id(items: &mut Vec<Item>) {
+    let mut seen = std::collections::HashSet::new();
+    items.retain(|i| seen.insert(i.item_id.clone()));
 }
 
 fn take_newer(page: SearchPage, since: Option<&str>, out: &mut Vec<Item>) -> Option<String> {
@@ -208,5 +214,13 @@ mod tests {
         let next = take_newer(page(), Some("2026-10-31T13:35:58.000Z"), &mut out);
         assert_eq!(out.len(), 11);
         assert_eq!(next, None);
+    }
+    #[test]
+    fn removes_items_repeated_across_pages() {
+        let mut items = page().item_summaries;
+        items.extend(page().item_summaries.into_iter().take(10));
+        dedup_by_id(&mut items);
+        assert_eq!(items.len(), 50);
+        assert_eq!(items[0].item_id, "v1|128166024626|0");
     }
 }

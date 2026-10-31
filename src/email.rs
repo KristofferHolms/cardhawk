@@ -58,8 +58,7 @@ pub fn deals_body(alerts: &[Alert]) -> String {
       Listing:    {:.0} DKK incl. shipping and any import VAT\n\
       Reference:  {:.0} DKK (Cardmarket, lowest of trend/30-day avg)\n\
       Margin:     {:.0}% below reference, ~{:.0} DKK profit after resale costs\n\
-    {}\n\n
-      ",
+    {}\n\n",
             a.card.name,
             a.card.set_name,
             a.item.title,
@@ -122,7 +121,9 @@ mod tests {
             "Margin:     43% below reference, ~937 DKK profit",
             "https://www.ebay.com/itm/1",
         ] {
-            assert!(body.contains(expected), "missing {expected:?} in:\n{body}");
+            let two = deals_body(&[alert(&item), alert(&item)]);
+            assert_eq!(two, body.repeat(2));
+            assert!(!two.lines().any(|l| l.starts_with(' ')), "{two}");
         }
     }
 
