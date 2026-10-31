@@ -1,7 +1,17 @@
+use std::time::Duration;
+
+use rusqlite::Connection;
 use serde::Deserialize;
+use serde::de::DeserializeOwned;
+
+use crate::db;
+
+const BASE_URL: &str = "https://api.tcgdex.net/v2/en";
+const REQUEST_DELAY: Duration = Duration::from_millis(200);
+const RETRIES: u32 = 3;
 
 #[derive(Debug, Deserialize)]
-pub struct setBrief {
+pub struct SetBrief {
     pub id: String,
 }
 
@@ -44,6 +54,7 @@ pub struct Card {
     pub name: String,
     #[serde(rename = "variants_detailed", default)]
     pub variants_detailed: Vec<Variant>,
+    pub third_party: Option<ThirdParty>,
 }
 
 #[derive(Debug, Deserialize)]
@@ -72,12 +83,87 @@ impl Card {
         let mut ids: Vec<u32> = self
             .variants_detailed
             .iter()
-            .filter_map(|v| v.third_party.as_ref()?.cardmarket)
+            .filter_map(|v| v.third_party.as_ref())
+            .chain(&self.third_party)
+            .filter_map(|tp| tp.cardmarket)
             .collect();
+
         ids.sort_unstable();
         ids.dedup();
         ids
     }
+}
+
+async fn get<T: DeserializeOwned>(client: &reqwest::Client, path: &str) -> reqwest::Result<T> {
+    let url = format!("{BASE_URL}/{path}");
+    let mut attempt = 0;
+    loop {
+        tokio::time::sleep(REQUEST_DELAY).await;
+        let result = async {
+            client
+                .get(&url)
+                .send()
+                .await?
+                .error_for_status()?
+                .json()
+                .await
+        }
+        .await;
+        match result {
+            Err(e) if attempt < RETRIES && is_transient(&e) => {
+                attempt += 1;
+                eprintln!("tcgdex {path}: {e}; retry {attempt}/{RETRIES}");
+                tokio::time::sleep(Duration::from_secs(5 * u64::from(attempt))).await;
+            }
+            other => return other,
+        }
+    }
+}
+
+/// Server hiccups and throttling are worth retrying; 404s and bad JSON are not.
+fn is_transient(e: &reqwest::Error) -> bool {
+    e.is_timeout()
+        || e.is_connect()
+        || e.status()
+            .is_some_and(|s| s.is_server_error() || s == reqwest::StatusCode::TOO_MANY_REQUESTS)
+}
+
+pub async fn import_new_sets(
+    client: &reqwest::Client,
+    conn: &mut Connection,
+) -> Result<(), Box<dyn std::error::Error>> {
+    let done = db::tcgdex_set_ids(conn)?;
+    let sets: Vec<SetBrief> = get(client, "sets").await?;
+
+    for brief in sets.iter().filter(|s| !done.contains(&s.id)) {
+        let set: Set = get(client, &format!("sets/{}", brief.id)).await?;
+        let mut cards = Vec::new();
+        if !set.is_digital() {
+            for c in &set.cards {
+                match get::<Card>(client, &format!("cards/{}", c.id)).await {
+                    Ok(card) => cards.push(card),
+                    // TCGdex lists a few cards its own API can't serve (e.g. "exu-%3F").
+                    Err(e) if e.status() == Some(reqwest::StatusCode::NOT_FOUND) => {
+                        eprintln!("tcgdex {}: not found, skipped", c.id);
+                    }
+                    Err(e) => return Err(e.into()),
+                }
+            }
+        }
+        db::insert_tcgdex_set(conn, &set, &cards)?;
+
+        let mapped = cards
+            .iter()
+            .filter(|c| !c.cardmarket_ids().is_empty())
+            .count();
+        println!(
+            "tcgdex {} ({}): {mapped}/{} cards mapped",
+            set.id,
+            set.name,
+            cards.len()
+        );
+    }
+    Ok(())
 }
 
 #[cfg(test)]
@@ -108,11 +194,19 @@ mod tests {
     }
 
     #[test]
-    fn card_without_cardmarket_id() {
+    fn card_with_card_level_id() {
         let card: Card =
             serde_json::from_str(include_str!("../tests/fixtures/tcgdex_card_sm7-148.json"))
                 .unwrap();
         assert_eq!(card.local_id, "148");
+        assert_eq!(card.cardmarket_ids(), vec![361385]);
+    }
+
+    #[test]
+    fn card_without_cardmarket_id() {
+        let card: Card =
+            serde_json::from_str(include_str!("../tests/fixtures/tcgdex_card_np-1.json")).unwrap();
+        assert_eq!(card.name, "Kyogre ex");
         assert!(card.cardmarket_ids().is_empty());
     }
 }
