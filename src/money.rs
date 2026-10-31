@@ -3,10 +3,12 @@ use std::collections::HashMap;
 use serde::Deserialize;
 
 #[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
 pub struct Money {
     pub rates_to_dkk: HashMap<String, f64>,
     pub cardmarket_fee_pct: f64,
     pub resale_shipping_dkk: f64,
+    pub import_vat_pct: f64,
     pub min_discount_pct: f64,
     pub min_profit_dkk: f64,
 }
@@ -43,13 +45,30 @@ impl Money {
     }
 }
 
+const MAX_PRICE_SPREAD: f64 = 2.0;
+
 pub fn reference_eur(prices: &[(Option<f64>, Option<f64>)]) -> Option<f64> {
-    prices
-        .iter()
-        .flat_map(|&(trend, avg30)| [trend, avg30])
-        .flatten()
-        .filter(|&p| p > 0.0)
-        .reduce(f64::min)
+    let mut lowest: Option<f64> = None;
+    for &(trend, avg30) in prices {
+        let trend = trend.filter(|&p| p > 0.0)?;
+        let avg30 = avg30.filter(|&p| p > 0.0)?;
+        if trend > MAX_PRICE_SPREAD * avg30 || avg30 > MAX_PRICE_SPREAD * trend {
+            return None;
+        }
+        let low = trend.min(avg30);
+        lowest = Some(lowest.map_or(low, |l| l.min(low)));
+    }
+    lowest
+}
+
+/// EU member states (ISO 3166-1 alpha-2). Goods from anywhere else pay import VAT.
+const EU: &[&str] = &[
+    "AT", "BE", "BG", "CY", "CZ", "DE", "DK", "EE", "ES", "FI", "FR", "GR", "HR", "HU", "IE", "IT",
+    "LT", "LU", "LV", "MT", "NL", "PL", "PT", "RO", "SE", "SI", "SK",
+];
+
+pub fn is_eu(country: &str) -> bool {
+    EU.contains(&country)
 }
 
 #[cfg(test)]
@@ -61,6 +80,7 @@ mod tests {
             rates_to_dkk: HashMap::from([("EUR".into(), 7.46), ("USD".into(), 6.90)]),
             cardmarket_fee_pct: 5.0,
             resale_shipping_dkk: 20.0,
+            import_vat_pct: 25.0,
             min_discount_pct: 30.0,
             min_profit_dkk: 50.0,
         }
@@ -104,8 +124,19 @@ mod tests {
     #[test]
     fn reference_is_lowest_known_price() {
         // Base Set Charizard: unlimited and shadowless products.
-        let prices = [(Some(497.57), Some(435.41)), (Some(3843.13), None)];
+        let prices = [(Some(497.57), Some(435.41)), (Some(3843.13), Some(3500.0))];
         assert_eq!(reference_eur(&prices), Some(435.41));
+    }
+
+    #[test]
+    fn reference_gives_up_on_missing_or_disagreeing_prices() {
+        // Real: Mew 29/124 Fates Collide, trend €114.46 but avg30 €49.56.
+        assert_eq!(reference_eur(&[(Some(114.46), Some(49.56))]), None);
+        // One product without a 30-day average spoils the whole card.
+        assert_eq!(
+            reference_eur(&[(Some(497.57), Some(435.41)), (Some(3843.13), None)]),
+            None
+        );
         assert_eq!(reference_eur(&[(None, Some(0.0))]), None);
         assert_eq!(reference_eur(&[]), None);
     }

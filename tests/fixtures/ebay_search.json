@@ -1,0 +1,3496 @@
+{
+ "href": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=pokemon&limit=50&category_ids=183454&filter=deliveryCountry%3ADK&sort=newlyListed&offset=0",
+ "total": 9612874,
+ "next": "https://api.ebay.com/buy/browse/v1/item_summary/search?q=pokemon&limit=50&category_ids=183454&filter=deliveryCountry%3ADK&sort=newlyListed&offset=50",
+ "limit": 50,
+ "offset": 0,
+ "itemSummaries": [
+  {
+   "itemId": "v1|128166024626|0",
+   "title": "Flapple Vmax - 082/070 - s5I - Hyper Rare - KOR Korean Pokemon Card",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "GCC: carte singole"
+    },
+    {
+     "categoryId": "1",
+     "categoryName": "Collezionismo"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Giochi di carte collezionabili"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/z9MAAeSwaXJq5cli/s-l225.jpg"
+   },
+   "price": {
+    "value": "74.75",
+    "currency": "DKK",
+    "convertedFromValue": "10.00",
+    "convertedFromCurrency": "EUR"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C128166024626%7C0",
+   "condition": "Non gradata",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/z9MAAeSwaXJq5cli/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "14.58",
+      "currency": "DKK",
+      "convertedFromValue": "1.95",
+      "convertedFromCurrency": "EUR"
+     },
+     "minEstimatedDeliveryDate": "2026-11-06T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-18T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/128166024626?_skw=pokemon&hash=item1dd74a55b2:g:z9MAAeSwaXJq5cli",
+   "itemLocation": {
+    "postalCode": "63***",
+    "country": "IT"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/eVcAAeSw1Nlq5cli/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "128166024626",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:39:00.000Z",
+   "itemCreationDate": "2026-10-31T13:39:00.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_IT"
+  },
+  {
+   "itemId": "v1|128166024615|0",
+   "title": "Trevenant Vmax - 080/067 - s7R - Super Rare - KOR Korean Pokemon Card",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "GCC: carte singole"
+    },
+    {
+     "categoryId": "1",
+     "categoryName": "Collezionismo"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Giochi di carte collezionabili"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/jrAAAeSwN7lq5cle/s-l225.jpg"
+   },
+   "price": {
+    "value": "37.37",
+    "currency": "DKK",
+    "convertedFromValue": "5.00",
+    "convertedFromCurrency": "EUR"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C128166024615%7C0",
+   "condition": "Non gradata",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/jrAAAeSwN7lq5cle/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "14.58",
+      "currency": "DKK",
+      "convertedFromValue": "1.95",
+      "convertedFromCurrency": "EUR"
+     },
+     "minEstimatedDeliveryDate": "2026-11-06T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-18T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/128166024615?_skw=pokemon&hash=item1dd74a55a7:g:jrAAAeSwN7lq5cle",
+   "itemLocation": {
+    "postalCode": "63***",
+    "country": "IT"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/z7cAAeSw73tq5clf/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "128166024615",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:38:00.000Z",
+   "itemCreationDate": "2026-10-31T13:38:00.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_IT"
+  },
+  {
+   "itemId": "v1|377609434618|0",
+   "title": "Feebas 037/203 Common Evolving Skies Pokemon",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/z7sAAeSw1Apq5UEr/s-l225.jpg"
+   },
+   "price": {
+    "value": "13.33",
+    "currency": "DKK",
+    "convertedFromValue": "1.99",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C377609434618%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/z7sAAeSw1Apq5UEr/s-l1200.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "91.83",
+      "currency": "DKK",
+      "convertedFromValue": "13.71",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "epid": "20048927463",
+   "itemWebUrl": "https://www.ebay.com/itm/377609434618?_skw=pokemon&hash=item57eb46b5fa:g:z7sAAeSw1Apq5UEr",
+   "itemLocation": {
+    "postalCode": "554**",
+    "country": "US"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/u88AAeSwsjVq5UEr/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "377609434618",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:38:00.000Z",
+   "itemCreationDate": "2026-10-31T13:38:00.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|128166024587|0",
+   "title": "Thorton - 122/100 123/100 - Hyper Rare - s11 - KOR Korean Pokemon Card",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "GCC: carte singole"
+    },
+    {
+     "categoryId": "1",
+     "categoryName": "Collezionismo"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Giochi di carte collezionabili"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/EZMAAeSwVOpq5clZ/s-l225.jpg"
+   },
+   "price": {
+    "value": "37.37",
+    "currency": "DKK",
+    "convertedFromValue": "5.00",
+    "convertedFromCurrency": "EUR"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C128166024587%7C0",
+   "condition": "Non gradata",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/EZMAAeSwVOpq5clZ/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "14.58",
+      "currency": "DKK",
+      "convertedFromValue": "1.95",
+      "convertedFromCurrency": "EUR"
+     },
+     "minEstimatedDeliveryDate": "2026-11-06T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-18T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/128166024587?_skw=pokemon&hash=item1dd74a558b:g:EZMAAeSwVOpq5clZ",
+   "itemLocation": {
+    "postalCode": "63***",
+    "country": "IT"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/1mkAAeSwcuJq5cla/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "128166024587",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:37:00.000Z",
+   "itemCreationDate": "2026-10-31T13:37:00.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_IT"
+  },
+  {
+   "itemId": "v1|860074560859|0",
+   "title": "ALAKAZAM SPIRIT LINK 90/124 POKEMON FATES COLLIDE LP",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/uSEAAeSwKvRq2t3g/s-l225.jpg"
+   },
+   "price": {
+    "value": "9.98",
+    "currency": "DKK",
+    "convertedFromValue": "1.49",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C860074560859%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/uSEAAeSwKvRq2t3g/s-l1200.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "94.91",
+      "currency": "DKK",
+      "convertedFromValue": "14.17",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-12-01T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "epid": "13043374523",
+   "itemWebUrl": "https://www.ebay.com/itm/860074560859?_skw=pokemon&hash=itemc840704d5b:g:uSEAAeSwKvRq2t3g",
+   "itemLocation": {
+    "postalCode": "645**",
+    "country": "US"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/w0wAAeSwhRRq2t3g/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "860074560859",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:37:00.000Z",
+   "itemCreationDate": "2026-10-31T13:37:00.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|307258765224|0",
+   "title": "Morty's Murkrow 025/141 Pokemon Card VS Holo Japanese",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "884.11",
+    "currency": "DKK",
+    "convertedFromValue": "132.00",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C307258765224%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "DKK",
+      "convertedFromValue": "0.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/307258765224?_skw=pokemon&hash=item478a0cafa8:i:307258765224",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "adultOnly": false,
+   "legacyItemId": "307258765224",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:36:02.000Z",
+   "itemCreationDate": "2026-10-31T13:36:02.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|307258765231|0",
+   "title": "PokePark's Celebi 044/PCG-P Promo Sealed Pokemon Card Japanese",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "830.53",
+    "currency": "DKK",
+    "convertedFromValue": "124.00",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C307258765231%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "DKK",
+      "convertedFromValue": "0.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/307258765231?_skw=pokemon&hash=item478a0cafaf:i:307258765231",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "adultOnly": false,
+   "legacyItemId": "307258765231",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:36:02.000Z",
+   "itemCreationDate": "2026-10-31T13:36:02.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|128166024575|0",
+   "title": "Cynthia's Ambition - 121/100 122/100 - Hyper Rare - s9 - KOR Korean Pokemon Card",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "GCC: carte singole"
+    },
+    {
+     "categoryId": "1",
+     "categoryName": "Collezionismo"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Giochi di carte collezionabili"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/y0EAAeSwyhxq5clW/s-l225.jpg"
+   },
+   "price": {
+    "value": "89.70",
+    "currency": "DKK",
+    "convertedFromValue": "12.00",
+    "convertedFromCurrency": "EUR"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C128166024575%7C0",
+   "condition": "Non gradata",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/y0EAAeSwyhxq5clW/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "14.58",
+      "currency": "DKK",
+      "convertedFromValue": "1.95",
+      "convertedFromCurrency": "EUR"
+     },
+     "minEstimatedDeliveryDate": "2026-11-06T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-18T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/128166024575?_skw=pokemon&hash=item1dd74a557f:g:y0EAAeSwyhxq5clW",
+   "itemLocation": {
+    "postalCode": "63***",
+    "country": "IT"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/TUUAAeSw6Ltq5clW/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "128166024575",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:36:00.000Z",
+   "itemCreationDate": "2026-10-31T13:36:00.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_IT"
+  },
+  {
+   "itemId": "v1|860096169353|0",
+   "title": "BLITZLE 56/149 COMMON BOUNDARIES CROSSED POKEMON MODERATELY PLAYED",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/f1MAAeSwrURp68DN/s-l225.jpg"
+   },
+   "price": {
+    "value": "11.72",
+    "currency": "DKK",
+    "convertedFromValue": "1.75",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C860096169353%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/f1MAAeSwrURp68DN/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "91.76",
+      "currency": "DKK",
+      "convertedFromValue": "13.70",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-12-01T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "epid": "9043370343",
+   "itemWebUrl": "https://www.ebay.com/itm/860096169353?_skw=pokemon&hash=itemc841ba0589:g:f1MAAeSwrURp68DN",
+   "itemLocation": {
+    "postalCode": "974**",
+    "country": "US"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/mRMAAeSw171p68DN/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/Y7MAAeSwf8Fp68DN/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "860096169353",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:36:00.000Z",
+   "itemCreationDate": "2026-10-31T13:36:00.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|307258765007|0",
+   "title": "Pikachu No.130 Pokemon Carddass Anime Collection 1998 Japanese",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "669.78",
+    "currency": "DKK",
+    "convertedFromValue": "100.00",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C307258765007%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "DKK",
+      "convertedFromValue": "0.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/307258765007?_skw=pokemon&hash=item478a0caecf:i:307258765007",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "adultOnly": false,
+   "legacyItemId": "307258765007",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:58.000Z",
+   "itemCreationDate": "2026-10-31T13:35:58.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|307258765029|0",
+   "title": "Magikarp 012/128 Pokemon Card e-Series Base Expansion Pack Japanese",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "716.66",
+    "currency": "DKK",
+    "convertedFromValue": "107.00",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C307258765029%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "DKK",
+      "convertedFromValue": "0.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/307258765029?_skw=pokemon&hash=item478a0caee5:i:307258765029",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "adultOnly": false,
+   "legacyItemId": "307258765029",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:58.000Z",
+   "itemCreationDate": "2026-10-31T13:35:58.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|860100614944|0",
+   "title": "Pokemon TCG Card BATTLE STYLES 136/163 Deu Excellent from 2021 Reverse Holo",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "TCG Einzelkarten"
+    },
+    {
+     "categoryId": "1",
+     "categoryName": "Sammeln & Seltenes"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Sammelkartenspiele/TCGs"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/G10AAeSwYNlq5IT0/s-l225.jpg"
+   },
+   "price": {
+    "value": "7.47",
+    "currency": "DKK",
+    "convertedFromValue": "1.00",
+    "convertedFromCurrency": "EUR"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C860100614944%7C0",
+   "condition": "Nicht bewertet",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/G10AAeSwYNlq5IT0/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "53.97",
+      "currency": "DKK",
+      "convertedFromValue": "7.22",
+      "convertedFromCurrency": "EUR"
+     },
+     "minEstimatedDeliveryDate": "2026-11-24T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-12-04T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/860100614944?_skw=pokemon&hash=itemc841fddb20:g:G10AAeSwYNlq5IT0",
+   "itemLocation": {
+    "postalCode": "25***",
+    "country": "DE"
+   },
+   "adultOnly": false,
+   "legacyItemId": "860100614944",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:55.000Z",
+   "itemCreationDate": "2026-10-31T13:35:55.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_DE"
+  },
+  {
+   "itemId": "v1|307258764828|0",
+   "title": "Victreebel Pokemon Kids Carddass 1998 Japanese",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "669.78",
+    "currency": "DKK",
+    "convertedFromValue": "100.00",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C307258764828%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "DKK",
+      "convertedFromValue": "0.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/307258764828?_skw=pokemon&hash=item478a0cae1c:i:307258764828",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "adultOnly": false,
+   "legacyItemId": "307258764828",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:54.000Z",
+   "itemCreationDate": "2026-10-31T13:35:54.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|307258764833|0",
+   "title": "Mewtwo Pokemon Carddass Anime Collection 1998 Japanese",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "669.78",
+    "currency": "DKK",
+    "convertedFromValue": "100.00",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C307258764833%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "DKK",
+      "convertedFromValue": "0.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/307258764833?_skw=pokemon&hash=item478a0cae21:i:307258764833",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "adultOnly": false,
+   "legacyItemId": "307258764833",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:54.000Z",
+   "itemCreationDate": "2026-10-31T13:35:54.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|307258764808|0",
+   "title": "Venusaur No.003 Pokemon Carddass Japanese",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "669.78",
+    "currency": "DKK",
+    "convertedFromValue": "100.00",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C307258764808%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "DKK",
+      "convertedFromValue": "0.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/307258764808?_skw=pokemon&hash=item478a0cae08:i:307258764808",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "adultOnly": false,
+   "legacyItemId": "307258764808",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:53.000Z",
+   "itemCreationDate": "2026-10-31T13:35:53.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|336872053212|0",
+   "title": "Pokemon TCG PSA 9 Leafeon VMAX 205/203 Evolving Skies Alt Art Secret Holo",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/FZ0AAeSwJE5q5e6g/s-l225.jpg"
+   },
+   "price": {
+    "value": "2344.23",
+    "currency": "DKK",
+    "convertedFromValue": "350.00",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C336872053212%7C0",
+   "condition": "Graded",
+   "conditionId": "2750",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/FZ0AAeSwJE5q5e6g/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "CALCULATED",
+     "shippingCost": {
+      "value": "208.70",
+      "currency": "DKK",
+      "convertedFromValue": "31.16",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-23T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-12-02T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "epid": "16048922911",
+   "itemWebUrl": "https://www.ebay.com/itm/336872053212?_skw=pokemon&hash=item4e6f2399dc:g:FZ0AAeSwJE5q5e6g",
+   "itemLocation": {
+    "postalCode": "526**",
+    "country": "US"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/lgoAAeSwVbBq5e6g/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "336872053212",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:53.000Z",
+   "itemCreationDate": "2026-10-31T13:35:53.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|237154304736|0",
+   "title": "Pokemon Card Bulbizarre 44/102 Base Set Edition 2 Wizards FR ",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "JCC : cartes à l'unité"
+    },
+    {
+     "categoryId": "1",
+     "categoryName": "Collections"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Jeux de cartes à collectionner"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/-yYAAeSwmOtq5e6I/s-l225.jpg"
+   },
+   "price": {
+    "value": "14.20",
+    "currency": "DKK",
+    "convertedFromValue": "1.90",
+    "convertedFromCurrency": "EUR"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C237154304736%7C0",
+   "condition": "Non gradée",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/-yYAAeSwmOtq5e6I/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "22.42",
+      "currency": "DKK",
+      "convertedFromValue": "3.00",
+      "convertedFromCurrency": "EUR"
+     },
+     "minEstimatedDeliveryDate": "2026-11-06T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-10T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/237154304736?_skw=pokemon&hash=item37377f82e0:g:-yYAAeSwmOtq5e6I",
+   "itemLocation": {
+    "postalCode": "1***",
+    "country": "BE"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/BaUAAeSwpVdq5e6L/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "237154304736",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:50.000Z",
+   "itemCreationDate": "2026-10-31T13:35:50.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_BE"
+  },
+  {
+   "itemId": "v1|206665642355|0",
+   "title": "Delphox 013/086 Rare Chaos Rising Pokemon Holo Near Mint",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/d-YAAeSwN09qWhoo/s-l225.jpg"
+   },
+   "price": {
+    "value": "6.70",
+    "currency": "DKK",
+    "convertedFromValue": "1.00",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C206665642355%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/d-YAAeSwN09qWhoo/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "98.26",
+      "currency": "DKK",
+      "convertedFromValue": "14.67",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/206665642355?_skw=pokemon&hash=item301e3b7173:g:d-YAAeSwN09qWhoo",
+   "itemLocation": {
+    "postalCode": "601**",
+    "country": "US"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/va4AAeSwEIpqWhop/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "206665642355",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:46.000Z",
+   "itemCreationDate": "2026-10-31T13:35:46.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|206665642357|0",
+   "title": "2026 POKEMON MEOWSTIC CHAOS RISING 037/086 ME04 NM FREE S&H",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/OgwAAeSw03hqWiPX/s-l225.jpg"
+   },
+   "price": {
+    "value": "6.70",
+    "currency": "DKK",
+    "convertedFromValue": "1.00",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C206665642357%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/OgwAAeSw03hqWiPX/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "98.26",
+      "currency": "DKK",
+      "convertedFromValue": "14.67",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/206665642357?_skw=pokemon&hash=item301e3b7175:g:OgwAAeSw03hqWiPX",
+   "itemLocation": {
+    "postalCode": "601**",
+    "country": "US"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/1rgAAeSwms5qWiPZ/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "206665642357",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:46.000Z",
+   "itemCreationDate": "2026-10-31T13:35:46.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|900053925112|0",
+   "title": "Japanese Pokemon Lapras V VMAX Shiny Star V PSA 10 Card Set",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "1491.73",
+    "currency": "DKK",
+    "convertedFromValue": "222.72",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C900053925112%7C0",
+   "condition": "Graded",
+   "conditionId": "2750",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "DKK",
+      "convertedFromValue": "0.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/900053925112?_skw=pokemon&hash=itemd18f64fcf8:i:900053925112",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "adultOnly": false,
+   "legacyItemId": "900053925112",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:45.000Z",
+   "itemCreationDate": "2026-10-31T13:35:45.000Z",
+   "topRatedBuyingExperience": true,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|840078511577|0",
+   "title": "Rampardos ex 100/084 Ultra Rare Holo Pokemon TCG",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/BIoAAeSwsf1q5e6g/s-l225.jpg"
+   },
+   "price": {
+    "value": "15.07",
+    "currency": "DKK",
+    "convertedFromValue": "2.25",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C840078511577%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/BIoAAeSwsf1q5e6g/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "CALCULATED",
+     "shippingCost": {
+      "value": "95.78",
+      "currency": "DKK",
+      "convertedFromValue": "14.30",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/840078511577?_skw=pokemon&hash=itemc39894cdd9:g:BIoAAeSwsf1q5e6g",
+   "itemLocation": {
+    "postalCode": "300**",
+    "country": "US"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/CR8AAeSwqR5q5e6g/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "840078511577",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:42.000Z",
+   "itemCreationDate": "2026-10-31T13:35:42.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|900053924981|0",
+   "title": "Japanese Pokemon GO Bulbasaur Charmander Squirtle PSA 10 Card Set",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "1635.60",
+    "currency": "DKK",
+    "convertedFromValue": "244.20",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C900053924981%7C0",
+   "condition": "Graded",
+   "conditionId": "2750",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "DKK",
+      "convertedFromValue": "0.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/900053924981?_skw=pokemon&hash=itemd18f64fc75:i:900053924981",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "adultOnly": false,
+   "legacyItemId": "900053924981",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:39.000Z",
+   "itemCreationDate": "2026-10-31T13:35:39.000Z",
+   "topRatedBuyingExperience": true,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|206665642161|0",
+   "title": "PSA 9 Lugia Pokemon Premium File 3 Neo Special Art Rare Pokemon Card",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "4626.91",
+    "currency": "DKK",
+    "convertedFromValue": "690.81",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C206665642161%7C0",
+   "condition": "Graded",
+   "conditionId": "2750",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "DKK",
+      "convertedFromValue": "0.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/206665642161?_skw=pokemon&hash=item301e3b70b1:i:206665642161",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "adultOnly": false,
+   "legacyItemId": "206665642161",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:35.000Z",
+   "itemCreationDate": "2026-10-31T13:35:35.000Z",
+   "topRatedBuyingExperience": true,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|820299913026|0",
+   "title": "Pikachu Gym Promo 024/S-P PSA 10 Japanese Pokemon",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/vtoAAeSwwblq5e6f/s-l225.jpg"
+   },
+   "price": {
+    "value": "2204.92",
+    "currency": "DKK",
+    "convertedFromValue": "329.20",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C820299913026%7C0",
+   "condition": "Graded",
+   "conditionId": "2750",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/vtoAAeSwwblq5e6f/s-l1200.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "100.47",
+      "currency": "DKK",
+      "convertedFromValue": "15.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-12-07T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2027-01-06T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/820299913026?_skw=pokemon&hash=itembefdaf5742:g:vtoAAeSwwblq5e6f",
+   "itemLocation": {
+    "postalCode": "*******",
+    "country": "JP"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/sqIAAeSw2EZq5e6h/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "820299913026",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:31.000Z",
+   "itemCreationDate": "2026-10-31T13:35:31.000Z",
+   "topRatedBuyingExperience": true,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|860100614550|0",
+   "title": "2026 POKEMON ASC EN-ASCENDED HEROES ILLUSTRATION RARE #235 TOGEKISS PSA 10",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/XAkAAeSw7Vdq5e59/s-l225.jpg"
+   },
+   "price": {
+    "value": "368.31",
+    "currency": "DKK",
+    "convertedFromValue": "54.99",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C860100614550%7C0",
+   "condition": "Graded",
+   "conditionId": "2750",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/XAkAAeSw7Vdq5e59/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "CALCULATED",
+     "shippingCost": {
+      "value": "150.83",
+      "currency": "DKK",
+      "convertedFromValue": "22.52",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-12-01T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/860100614550?_skw=pokemon&hash=itemc841fdd996:g:XAkAAeSw7Vdq5e59",
+   "itemLocation": {
+    "postalCode": "483**",
+    "country": "US"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/Z-EAAeSwYOBq5e59/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/a80AAeSwvjpq5e58/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "860100614550",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:31.000Z",
+   "itemCreationDate": "2026-10-31T13:35:31.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|860100614456|617253943726",
+   "title": "Pokemon TCG Flutter Mane Surging Sparks 096/191 Uncommon NM",
+   "itemGroupHref": "https://api.ebay.com/buy/browse/v1/item/get_items_by_item_group?item_group_id=860100614456",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "9.98",
+    "currency": "DKK",
+    "convertedFromValue": "1.49",
+    "convertedFromCurrency": "USD"
+   },
+   "itemGroupType": "SELLER_DEFINED_VARIATIONS",
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C860100614456%7C617253943726",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "CALCULATED",
+     "shippingCost": {
+      "value": "86.54",
+      "currency": "DKK",
+      "convertedFromValue": "12.92",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-23T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-12-03T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/860100614456?_skw=pokemon&hash=itemc841fdd938:i:860100614456",
+   "itemLocation": {
+    "postalCode": "430**",
+    "country": "US"
+   },
+   "adultOnly": false,
+   "legacyItemId": "860100614456",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:27.000Z",
+   "itemCreationDate": "2026-10-31T13:35:27.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|900053924466|0",
+   "title": "Japanese Pokemon Mewtwo Mew Start Deck 100 PSA 10 Card Set",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "1930.11",
+    "currency": "DKK",
+    "convertedFromValue": "288.17",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C900053924466%7C0",
+   "condition": "Graded",
+   "conditionId": "2750",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "DKK",
+      "convertedFromValue": "0.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/900053924466?_skw=pokemon&hash=itemd18f64fa72:i:900053924466",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "adultOnly": false,
+   "legacyItemId": "900053924466",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:23.000Z",
+   "itemCreationDate": "2026-10-31T13:35:23.000Z",
+   "topRatedBuyingExperience": true,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|327432092636|0",
+   "title": "CGC 9 MINT Shellder 63/101 EX Dragon Frontiers Reverse Holo Stamped Pokemon Card",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/~DsAAeSwdzJq3OMN/s-l225.jpg"
+   },
+   "price": {
+    "value": "1004.67",
+    "currency": "DKK",
+    "convertedFromValue": "150.00",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C327432092636%7C0",
+   "condition": "Graded",
+   "conditionId": "2750",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/~DsAAeSwdzJq3OMN/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "141.06",
+      "currency": "DKK",
+      "convertedFromValue": "21.06",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/327432092636?_skw=pokemon&hash=item4c3c793bdc:g:~DsAAeSwdzJq3OMN",
+   "itemLocation": {
+    "postalCode": "281**",
+    "country": "US"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/8B0AAeSw-Bdq3OMN/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "327432092636",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:22.000Z",
+   "itemCreationDate": "2026-10-31T13:35:22.000Z",
+   "topRatedBuyingExperience": true,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|800859436400|0",
+   "title": "Dragapult ex 134/193 Double Rare MEGA Dream ex Pokemon Japanese Holo Near Mint",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/agMAAeSw5xJq5e5q/s-l225.jpg"
+   },
+   "price": {
+    "value": "8.24",
+    "currency": "DKK",
+    "convertedFromValue": "1.72",
+    "convertedFromCurrency": "CAD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C800859436400%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/agMAAeSw5xJq5e5q/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "145.33",
+      "currency": "DKK",
+      "convertedFromValue": "30.32",
+      "convertedFromCurrency": "CAD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-30T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/800859436400?_skw=pokemon&hash=itemba76f13570:g:agMAAeSw5xJq5e5q",
+   "itemLocation": {
+    "postalCode": "N4S***",
+    "country": "CA"
+   },
+   "adultOnly": false,
+   "legacyItemId": "800859436400",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:22.000Z",
+   "itemCreationDate": "2026-10-31T13:35:22.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_CA"
+  },
+  {
+   "itemId": "v1|920090924427|0",
+   "title": "Ice Rider Calyrex V SR 073/070 S6H Silver Lance Japanese Pokemon Card",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/ZOgAAeSw339q5e6I/s-l225.jpg"
+   },
+   "price": {
+    "value": "274.54",
+    "currency": "DKK",
+    "convertedFromValue": "40.99",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C920090924427%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/ZOgAAeSw339q5e6I/s-l1200.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "200.87",
+      "currency": "DKK",
+      "convertedFromValue": "29.99",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-23T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-26T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/920090924427?_skw=pokemon&hash=itemd639b1558b:g:ZOgAAeSw339q5e6I",
+   "itemLocation": {
+    "postalCode": "*******",
+    "country": "JP"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/dYcAAeSw919q5e6J/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/QqEAAeSw3RFq5e6J/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/u6UAAeSwMc9q5e6K/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/tn8AAeSw3i9q5e6K/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/slUAAeSw2EZq5e6L/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/QqwAAeSw3RFq5e6L/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/uEgAAeSwROVq5e6M/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/vREAAeSwWJFq5e6N/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/smEAAeSw2EZq5e6N/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/HQkAAeSwDY9q5e6O/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/uwYAAeSwzwNq5e6P/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "920090924427",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:19.000Z",
+   "itemCreationDate": "2026-10-31T13:35:19.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|820299912389|0",
+   "title": "Treecko 6/160 XY - Primal Clash Pokemon TCG MP",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "13.33",
+    "currency": "DKK",
+    "convertedFromValue": "1.99",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C820299912389%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "86.60",
+      "currency": "DKK",
+      "convertedFromValue": "12.93",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/820299912389?_skw=pokemon&hash=itembefdaf54c5:i:820299912389",
+   "itemLocation": {
+    "postalCode": "850**",
+    "country": "US"
+   },
+   "adultOnly": false,
+   "legacyItemId": "820299912389",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:18.000Z",
+   "itemCreationDate": "2026-10-31T13:35:18.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|820299912390|0",
+   "title": "Pansear 18/98 Emerging Powers Pokemon TCG MP",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/hqcAAeSwYONq5e6Z/s-l225.jpg"
+   },
+   "price": {
+    "value": "13.33",
+    "currency": "DKK",
+    "convertedFromValue": "1.99",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C820299912390%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/hqcAAeSwYONq5e6Z/s-l1200.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "86.60",
+      "currency": "DKK",
+      "convertedFromValue": "12.93",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "epid": "11043365544",
+   "itemWebUrl": "https://www.ebay.com/itm/820299912390?_skw=pokemon&hash=itembefdaf54c6:g:hqcAAeSwYONq5e6Z",
+   "itemLocation": {
+    "postalCode": "850**",
+    "country": "US"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/g7UAAeSw-Bdq5e6Z/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "820299912390",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:18.000Z",
+   "itemCreationDate": "2026-10-31T13:35:18.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|820299912392|0",
+   "title": "Alolan Rattata 76/149 SM Base Set Reverse Holofoil Pokemon TCG LP",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "13.33",
+    "currency": "DKK",
+    "convertedFromValue": "1.99",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C820299912392%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "86.60",
+      "currency": "DKK",
+      "convertedFromValue": "12.93",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/820299912392?_skw=pokemon&hash=itembefdaf54c8:i:820299912392",
+   "itemLocation": {
+    "postalCode": "850**",
+    "country": "US"
+   },
+   "adultOnly": false,
+   "legacyItemId": "820299912392",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:18.000Z",
+   "itemCreationDate": "2026-10-31T13:35:18.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|820299912393|0",
+   "title": "Professor Oak's Hint 84/108 XY - Evolutions Pokemon TCG LP",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "13.33",
+    "currency": "DKK",
+    "convertedFromValue": "1.99",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C820299912393%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "86.60",
+      "currency": "DKK",
+      "convertedFromValue": "12.93",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/820299912393?_skw=pokemon&hash=itembefdaf54c9:i:820299912393",
+   "itemLocation": {
+    "postalCode": "850**",
+    "country": "US"
+   },
+   "adultOnly": false,
+   "legacyItemId": "820299912393",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:18.000Z",
+   "itemCreationDate": "2026-10-31T13:35:18.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|820299912394|0",
+   "title": "Sableye 80/145 SM - Guardians Rising Reverse Holofoil Pokemon TCG LP",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "15.34",
+    "currency": "DKK",
+    "convertedFromValue": "2.29",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C820299912394%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "86.67",
+      "currency": "DKK",
+      "convertedFromValue": "12.94",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/820299912394?_skw=pokemon&hash=itembefdaf54ca:i:820299912394",
+   "itemLocation": {
+    "postalCode": "850**",
+    "country": "US"
+   },
+   "adultOnly": false,
+   "legacyItemId": "820299912394",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:18.000Z",
+   "itemCreationDate": "2026-10-31T13:35:18.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|820299912396|0",
+   "title": "Spheal 49/236 SM - Cosmic Eclipse Pokemon TCG NM",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "13.33",
+    "currency": "DKK",
+    "convertedFromValue": "1.99",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C820299912396%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "86.60",
+      "currency": "DKK",
+      "convertedFromValue": "12.93",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/820299912396?_skw=pokemon&hash=itembefdaf54cc:i:820299912396",
+   "itemLocation": {
+    "postalCode": "850**",
+    "country": "US"
+   },
+   "adultOnly": false,
+   "legacyItemId": "820299912396",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:18.000Z",
+   "itemCreationDate": "2026-10-31T13:35:18.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|820299912398|0",
+   "title": "Basic Psychic Energy 021 SVE: Scarlet & Viole... Reverse Holofoil Pokemon TCG LP",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "13.33",
+    "currency": "DKK",
+    "convertedFromValue": "1.99",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C820299912398%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "86.60",
+      "currency": "DKK",
+      "convertedFromValue": "12.93",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/820299912398?_skw=pokemon&hash=itembefdaf54ce:i:820299912398",
+   "itemLocation": {
+    "postalCode": "850**",
+    "country": "US"
+   },
+   "adultOnly": false,
+   "legacyItemId": "820299912398",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:18.000Z",
+   "itemCreationDate": "2026-10-31T13:35:18.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|128166237822|0",
+   "title": "Team Rocket's Wobbuffet 086 R Chasing Glory Together Pokemon Chinese Near Mint",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/Hz8AAeSw1Apq5e5l/s-l225.jpg"
+   },
+   "price": {
+    "value": "10.05",
+    "currency": "DKK",
+    "convertedFromValue": "1.50",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C128166237822%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/Hz8AAeSw1Apq5e5l/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "CALCULATED",
+     "shippingCost": {
+      "value": "86.54",
+      "currency": "DKK",
+      "convertedFromValue": "12.92",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/128166237822?_skw=pokemon&hash=item1dd74d967e:g:Hz8AAeSw1Apq5e5l",
+   "itemLocation": {
+    "postalCode": "680**",
+    "country": "US"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/eewAAeSwGAlq5e5l/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "128166237822",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:15.000Z",
+   "itemCreationDate": "2026-10-31T13:35:15.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|840078511094|0",
+   "title": "French Pokemon Card - Ponyta 60/102 - Base Set",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "JCC : cartes à l'unité"
+    },
+    {
+     "categoryId": "1",
+     "categoryName": "Collections"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Jeux de cartes à collectionner"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/EVcAAeSw7vBq5e5v/s-l225.jpg"
+   },
+   "price": {
+    "value": "67.20",
+    "currency": "DKK",
+    "convertedFromValue": "8.99",
+    "convertedFromCurrency": "EUR"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C840078511094%7C0",
+   "condition": "Non gradée",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/EVcAAeSw7vBq5e5v/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "74.75",
+      "currency": "DKK",
+      "convertedFromValue": "10.00",
+      "convertedFromCurrency": "EUR"
+     },
+     "minEstimatedDeliveryDate": "2026-11-09T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-13T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/840078511094?_skw=pokemon&hash=itemc39894cbf6:g:EVcAAeSw7vBq5e5v",
+   "itemLocation": {
+    "country": "FR"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/EVkAAeSw7vBq5e5v/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/Xv0AAeSw4Qlq5e5v/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "840078511094",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:15.000Z",
+   "itemCreationDate": "2026-10-31T13:35:15.000Z",
+   "topRatedBuyingExperience": true,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_FR"
+  },
+  {
+   "itemId": "v1|900053924216|0",
+   "title": "Japanese Pokemon Mega Lucario ex 228 PSA 10 Card Set",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/4EkAAeSwWuJq5e6U/s-l225.jpg"
+   },
+   "price": {
+    "value": "837.43",
+    "currency": "DKK",
+    "convertedFromValue": "125.03",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C900053924216%7C0",
+   "condition": "Graded",
+   "conditionId": "2750",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/4EkAAeSwWuJq5e6U/s-l1200.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "46.88",
+      "currency": "DKK",
+      "convertedFromValue": "7.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/900053924216?_skw=pokemon&hash=itemd18f64f978:g:4EkAAeSwWuJq5e6U",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/EusAAeSwwalq5e6U/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/2ssAAeSw37xq5e6U/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/rscAAeSwxYBq5e6U/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/wu4AAeSwvaBq5e6U/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/fB8AAeSwLLRq5e6U/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/YYkAAeSwbxNq5e6U/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "900053924216",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:14.000Z",
+   "itemCreationDate": "2026-10-31T13:35:14.000Z",
+   "topRatedBuyingExperience": true,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|860100613991|0",
+   "title": "Pokemon TCG Card BATTLE STYLES 095/163 DEU Excellent from 2021 Reverse Holo",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "TCG Einzelkarten"
+    },
+    {
+     "categoryId": "1",
+     "categoryName": "Sammeln & Seltenes"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Sammelkartenspiele/TCGs"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/eAsAAeSwN7lq5IWS/s-l225.jpg"
+   },
+   "price": {
+    "value": "7.47",
+    "currency": "DKK",
+    "convertedFromValue": "1.00",
+    "convertedFromCurrency": "EUR"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C860100613991%7C0",
+   "condition": "Nicht bewertet",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/eAsAAeSwN7lq5IWS/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "53.97",
+      "currency": "DKK",
+      "convertedFromValue": "7.22",
+      "convertedFromCurrency": "EUR"
+     },
+     "minEstimatedDeliveryDate": "2026-11-24T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-12-04T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/860100613991?_skw=pokemon&hash=itemc841fdd767:g:eAsAAeSwN7lq5IWS",
+   "itemLocation": {
+    "postalCode": "25***",
+    "country": "DE"
+   },
+   "adultOnly": false,
+   "legacyItemId": "860100613991",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:08.000Z",
+   "itemCreationDate": "2026-10-31T13:35:08.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_DE"
+  },
+  {
+   "itemId": "v1|257826854480|0",
+   "title": "The Pokémon Company Pokemon TCG Mewtwo 010/102 Celebrations Holo Rare",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/7sMAAeSwzDVq5e48/s-l225.jpg"
+   },
+   "price": {
+    "value": "167.45",
+    "currency": "DKK",
+    "convertedFromValue": "25.00",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C257826854480%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/7sMAAeSwzDVq5e48/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "CALCULATED",
+     "shippingCost": {
+      "value": "130.07",
+      "currency": "DKK",
+      "convertedFromValue": "19.42",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/257826854480?_skw=pokemon&hash=item3c07ad9650:g:7sMAAeSwzDVq5e48",
+   "itemLocation": {
+    "postalCode": "151**",
+    "country": "US"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/s1cAAeSwZKtq5e4r/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "257826854480",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:06.000Z",
+   "itemCreationDate": "2026-10-31T13:35:06.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|900053923966|0",
+   "title": "Japanese Pokemon Mega Froslass ex 224 PSA 10 Card Set",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "price": {
+    "value": "785.05",
+    "currency": "DKK",
+    "convertedFromValue": "117.21",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C900053923966%7C0",
+   "condition": "Graded",
+   "conditionId": "2750",
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "46.88",
+      "currency": "DKK",
+      "convertedFromValue": "7.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/900053923966?_skw=pokemon&hash=itemd18f64f87e:i:900053923966",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "adultOnly": false,
+   "legacyItemId": "900053923966",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:03.000Z",
+   "itemCreationDate": "2026-10-31T13:35:03.000Z",
+   "topRatedBuyingExperience": true,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|128166024566|0",
+   "title": "Regidrago V - 107/098 - s12 - KOR Korean Pokemon card",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "GCC: carte singole"
+    },
+    {
+     "categoryId": "1",
+     "categoryName": "Collezionismo"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Giochi di carte collezionabili"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/Qp4AAeSwh9lq5clP/s-l225.jpg"
+   },
+   "price": {
+    "value": "74.75",
+    "currency": "DKK",
+    "convertedFromValue": "10.00",
+    "convertedFromCurrency": "EUR"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C128166024566%7C0",
+   "condition": "Non gradata",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/Qp4AAeSwh9lq5clP/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "14.58",
+      "currency": "DKK",
+      "convertedFromValue": "1.95",
+      "convertedFromCurrency": "EUR"
+     },
+     "minEstimatedDeliveryDate": "2026-11-06T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-18T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/128166024566?_skw=pokemon&hash=item1dd74a5576:g:Qp4AAeSwh9lq5clP",
+   "itemLocation": {
+    "postalCode": "63***",
+    "country": "IT"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/bQQAAeSwquRq5clP/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "128166024566",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:00.000Z",
+   "itemCreationDate": "2026-10-31T13:35:00.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_IT"
+  },
+  {
+   "itemId": "v1|940054742724|0",
+   "title": "May & Munchlax 002 The Pokemon Weekly Snap Bandai Carddass JPN 2005 CGC 9",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "1",
+     "categoryName": "Collectables"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectable Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/AysAAeSwfmdq3zVj/s-l225.jpg"
+   },
+   "price": {
+    "value": "3542.76",
+    "currency": "DKK",
+    "convertedFromValue": "395.00",
+    "convertedFromCurrency": "GBP"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C940054742724%7C0",
+   "condition": "Graded",
+   "conditionId": "2750",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/AysAAeSwfmdq3zVj/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "191.31",
+      "currency": "DKK",
+      "convertedFromValue": "21.33",
+      "convertedFromCurrency": "GBP"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/940054742724?_skw=pokemon&hash=itemdadfa106c4:g:AysAAeSwfmdq3zVj",
+   "itemLocation": {
+    "postalCode": "WD6***",
+    "country": "GB"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/TOwAAeSwA6hq3zVs/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "940054742724",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:35:00.000Z",
+   "itemCreationDate": "2026-10-31T13:35:00.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_GB"
+  },
+  {
+   "itemId": "v1|900053923693|0",
+   "title": "Japanese Pokemon N Reshiram N Zekrom AR PSA 10 Card Set",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/TxsAAeSwFUlq5e6-/s-l225.jpg"
+   },
+   "price": {
+    "value": "1177.67",
+    "currency": "DKK",
+    "convertedFromValue": "175.83",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C900053923693%7C0",
+   "condition": "Graded",
+   "conditionId": "2750",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/TxsAAeSwFUlq5e6-/s-l1200.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "46.88",
+      "currency": "DKK",
+      "convertedFromValue": "7.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/900053923693?_skw=pokemon&hash=itemd18f64f76d:g:TxsAAeSwFUlq5e6-",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/f4gAAeSw8wpq5e6-/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/LDAAAeSwIcFq5e6-/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/w2YAAeSwRfxq5e6-/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "900053923693",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:34:55.000Z",
+   "itemCreationDate": "2026-10-31T13:34:55.000Z",
+   "topRatedBuyingExperience": true,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|840078510760|0",
+   "title": "REVERSE HOLO 4x Luminous Energy x4 - SV02: PAL - 191/193 - Pokemon TCG Playset",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/fF8AAeSwJjJq5e50/s-l225.jpg"
+   },
+   "price": {
+    "value": "20.03",
+    "currency": "DKK",
+    "convertedFromValue": "2.99",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C840078510760%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/fF8AAeSwJjJq5e50/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "92.03",
+      "currency": "DKK",
+      "convertedFromValue": "13.74",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/840078510760?_skw=pokemon&hash=itemc39894caa8:g:fF8AAeSwJjJq5e50",
+   "itemLocation": {
+    "postalCode": "780**",
+    "country": "US"
+   },
+   "adultOnly": false,
+   "legacyItemId": "840078510760",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:34:53.000Z",
+   "itemCreationDate": "2026-10-31T13:34:53.000Z",
+   "topRatedBuyingExperience": true,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|820299911196|0",
+   "title": "Pokemon TCG: Arceus LV.X #95/99 Diamond & Pearl Platinum 2009 Holo Rare, LP",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/ru4AAeSwvaBq5exc/s-l225.jpg"
+   },
+   "price": {
+    "value": "1272.52",
+    "currency": "DKK",
+    "convertedFromValue": "189.99",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C820299911196%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/ru4AAeSwvaBq5exc/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "179.70",
+      "currency": "DKK",
+      "convertedFromValue": "26.83",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-19T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-27T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/820299911196?_skw=pokemon&hash=itembefdaf501c:g:ru4AAeSwvaBq5exc",
+   "itemLocation": {
+    "postalCode": "379**",
+    "country": "US"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/fCAAAeSwkAlq5exd/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/~gYAAeSw7vBq5exd/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/RmoAAeSwynJq5exc/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/~1UAAeSwWMtq5exd/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/QgwAAeSwEPpq5exd/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/ONYAAeSwqNNq5exe/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/~30AAeSwGFdq5exd/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/juUAAeSw8Glq5exe/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/EmIAAeSw5Wlq5exe/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/GgYAAeSwRR5q5exe/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/2hwAAeSwfvxq5exf/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/cmoAAeSwGqJq5exf/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/OVQAAeSwFUlq5exf/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/wgUAAeSw6dVq5exf/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/-gQAAeSwsWpq5exg/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/~Q4AAeSw-vNq5exf/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/0T4AAeSwSMRq5exf/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/pFIAAeSwzsxq5exg/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/xd4AAeSwEydq5exg/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/kOgAAeSwMOlq5exg/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/xr4AAeSw37xq5exg/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "820299911196",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:34:52.000Z",
+   "itemCreationDate": "2026-10-31T13:34:52.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|800859435400|0",
+   "title": "【PSA 10】 Charizard R :1ED [BW6 012/059] Freeze Bolt Pokemon from Japan",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "220",
+     "categoryName": "Toys & Hobbies"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectible Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/bFAAAeSw50Zq5e53/s-l225.jpg"
+   },
+   "price": {
+    "value": "13853.46",
+    "currency": "DKK",
+    "convertedFromValue": "2068.36",
+    "convertedFromCurrency": "USD"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C800859435400%7C0",
+   "condition": "Graded",
+   "conditionId": "2750",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/bFAAAeSw50Zq5e53/s-l1200.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "0.00",
+      "currency": "DKK",
+      "convertedFromValue": "0.00",
+      "convertedFromCurrency": "USD"
+     },
+     "minEstimatedDeliveryDate": "2026-11-17T00:00:00.000Z",
+     "maxEstimatedDeliveryDate": "2026-11-20T00:00:00.000Z"
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/800859435400?_skw=pokemon&hash=itemba76f13188:g:bFAAAeSw50Zq5e53",
+   "itemLocation": {
+    "country": "JP"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/tCgAAeSw1BFq5e54/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/rrUAAeSwaK9q5e54/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/6SQAAeSwCKxq5e55/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/ZLYAAeSw339q5e55/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/tAQAAeSwp6Vq5e56/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/CHgAAeSwcPVq5e56/s-l225.jpg"
+    },
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/sgkAAeSw3i9q5e14/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "800859435400",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:34:50.000Z",
+   "itemCreationDate": "2026-10-31T13:34:50.000Z",
+   "topRatedBuyingExperience": true,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_US"
+  },
+  {
+   "itemId": "v1|307258761498|0",
+   "title": "Pokemon Card Scarlet & Violet 151 - Basic Energy 004",
+   "leafCategoryIds": [
+    "183454"
+   ],
+   "categories": [
+    {
+     "categoryId": "183454",
+     "categoryName": "CCG Individual Cards"
+    },
+    {
+     "categoryId": "1",
+     "categoryName": "Collectables"
+    },
+    {
+     "categoryId": "2536",
+     "categoryName": "Collectable Card Games"
+    }
+   ],
+   "image": {
+    "imageUrl": "https://i.ebayimg.com/images/g/YtEAAeSwBK9q5e48/s-l225.jpg"
+   },
+   "price": {
+    "value": "8.97",
+    "currency": "DKK",
+    "convertedFromValue": "1.00",
+    "convertedFromCurrency": "GBP"
+   },
+   "itemHref": "https://api.ebay.com/buy/browse/v1/item/v1%7C307258761498%7C0",
+   "condition": "Ungraded",
+   "conditionId": "4000",
+   "thumbnailImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/YtEAAeSwBK9q5e48/s-l1600.jpg"
+    }
+   ],
+   "shippingOptions": [
+    {
+     "shippingCostType": "FIXED",
+     "shippingCost": {
+      "value": "109.24",
+      "currency": "DKK",
+      "convertedFromValue": "12.18",
+      "convertedFromCurrency": "GBP"
+     }
+    }
+   ],
+   "buyingOptions": [
+    "FIXED_PRICE",
+    "BEST_OFFER"
+   ],
+   "itemWebUrl": "https://www.ebay.com/itm/307258761498?_skw=pokemon&hash=item478a0ca11a:g:YtEAAeSwBK9q5e48",
+   "itemLocation": {
+    "postalCode": "NR17***",
+    "country": "GB"
+   },
+   "additionalImages": [
+    {
+     "imageUrl": "https://i.ebayimg.com/images/g/OXwAAeSwynJq3JUS/s-l225.jpg"
+    }
+   ],
+   "adultOnly": false,
+   "legacyItemId": "307258761498",
+   "availableCoupons": false,
+   "itemOriginDate": "2026-10-31T13:34:46.000Z",
+   "itemCreationDate": "2026-10-31T13:34:46.000Z",
+   "topRatedBuyingExperience": false,
+   "priorityListing": false,
+   "listingMarketplaceId": "EBAY_GB"
+  }
+ ]
+}

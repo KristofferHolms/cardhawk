@@ -1,6 +1,10 @@
 # Copy to config.toml (git-ignored) and adjust.
 
 db_path = "cardhawk.db"
+[ebay]
+# Production keyset from https://developer.ebay.com/my/keys
+app_id = "YourName-cardhawk-PRD-0000000000-00000000"
+cert_id = "PRD-00000000000000000000000000000000"
 [money]
 # Alert only when a listing (price + shipping) is at least this far below the reference price...
 min_discount_pct = 30.0
@@ -10,6 +14,7 @@ min_profit_dkk = 50.0
 cardmarket_fee_pct = 5.0
 # What it cost you to ship a card to a Cardmarket buyer.
 resale_shipping_dkk = 20.0
+import_vat_pct = 25.0
 
 # DKK per unit of each currency. Fixed for now; live rates are on the roadmap.
 [money.rates_to_dkk]
