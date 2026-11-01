@@ -50,7 +50,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let since = db::get_state(&conn, "ebay_since")?;
     let items = ebay::new_listings(&client, &token, since.as_deref()).await?;
 
-    let alerts = deal::find_deals(&conn, &config.money, &items)?;
+    let (alerts, funnel) = deal::find_deals(&conn, &config.money, &items)?;
     if !alerts.is_empty() {
         let body = email::deals_body(&alerts);
         print!("{body}");
@@ -64,6 +64,10 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     if let Some(newest) = items.first() {
         db::set_state(&conn, "ebay_since", &newest.item_creation_date)?;
     }
-    println!("{} new listings, {} deals", items.len(), alerts.len());
+    println!(
+        "{} new listings, {} deals ({funnel})",
+        items.len(),
+        alerts.len()
+    );
     Ok(())
 }

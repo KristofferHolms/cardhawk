@@ -11,6 +11,7 @@ pub struct Money {
     pub import_vat_pct: f64,
     pub min_discount_pct: f64,
     pub min_profit_dkk: f64,
+    pub eu_seller_only: bool,
 }
 
 #[derive(Debug, PartialEq)]
@@ -83,6 +84,7 @@ mod tests {
             import_vat_pct: 25.0,
             min_discount_pct: 30.0,
             min_profit_dkk: 50.0,
+            eu_seller_only: true,
         }
     }
 

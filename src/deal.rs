@@ -12,37 +12,79 @@ pub struct Alert<'a> {
     pub deal: Deal,
 }
 
+#[derive(Debug, Default, PartialEq)]
+pub struct Funnel {
+    pub rejected: usize,
+    pub non_eu: usize,
+    pub no_number: usize,
+    pub no_match: usize,
+    pub no_price: usize,
+    pub no_cost: usize,
+    pub not_cheap: usize,
+    pub already_alerted: usize,
+}
+
+impl std::fmt::Display for Funnel {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        write!(
+            f,
+            "rejected {}, non-EU {}, no number {}, no match {}, no reliable price {}, \
+                 unknown cost {}, not cheap enough {}, already alerted {}",
+            self.rejected,
+            self.non_eu,
+            self.no_number,
+            self.no_match,
+            self.no_price,
+            self.no_cost,
+            self.not_cheap,
+            self.already_alerted,
+        )
+    }
+}
+
 pub fn find_deals<'a>(
     conn: &Connection,
     rules: &Money,
     items: &'a [Item],
-) -> rusqlite::Result<Vec<Alert<'a>>> {
+) -> rusqlite::Result<(Vec<Alert<'a>>, Funnel)> {
     let mut alerts = Vec::new();
+    let mut funnel = Funnel::default();
     for item in items {
         if matcher::rejection(&item.title).is_some() {
+            funnel.rejected += 1;
+            continue;
+        }
+        if rules.eu_seller_only && !item.country().is_some_and(money::is_eu) {
+            funnel.non_eu += 1;
             continue;
         }
         let Some(number) = matcher::card_number(&item.title) else {
+            funnel.no_number += 1;
             continue;
         };
         let candidates = db::cards_by_number(conn, number.number, number.total)?;
         let card = matcher::pick(&item.title, &candidates);
         let Some(&first) = card.first() else {
+            funnel.no_match += 1;
             continue;
         };
         let prices = db::trend_and_avg30(conn, card.iter().map(|c| c.id_product))?;
         let Some(reference) =
             money::reference_eur(&prices).and_then(|eur| rules.to_dkk(eur, "EUR"))
         else {
+            funnel.no_price += 1;
             continue;
         };
         let Some(cost) = item.cost_dkk(rules) else {
+            funnel.no_cost += 1;
             continue;
         };
         let Some(deal) = rules.deal(cost, reference) else {
+            funnel.not_cheap += 1;
             continue;
         };
         if db::was_alerted(conn, &item.item_id)? {
+            funnel.already_alerted += 1;
             continue;
         }
         alerts.push(Alert {
@@ -51,7 +93,7 @@ pub fn find_deals<'a>(
             deal,
         });
     }
-    Ok(alerts)
+    Ok((alerts, funnel))
 }
 
 #[cfg(test)]
@@ -108,13 +150,12 @@ mod tests {
             .unwrap()
             .money
     }
-
     #[test]
     fn finds_underpriced_card_against_lowest_reference() {
         let conn = db_with_charizard();
         // Reference: lowest price €90 * 7.46 = 671.40 DKK. Cost 300 + 20 = 320 DKK.
         let items = [item("Charizard 4/165 Holo Rare NM", "300.00")];
-        let alerts = find_deals(&conn, &rules(), &items).unwrap();
+        let (alerts, _) = find_deals(&conn, &rules(), &items).unwrap();
 
         assert_eq!(alerts.len(), 1);
         assert_eq!(alerts[0].card.name, "Charizard");
@@ -131,15 +172,48 @@ mod tests {
             item("Blastoise 2/102 Base Set Holo", "300.00"), // not in db
             item("Charizard Holo Rare NM", "300.00"),       // no number
         ];
-        assert!(find_deals(&conn, &rules(), &items).unwrap().is_empty());
+        let (alerts, funnel) = find_deals(&conn, &rules(), &items).unwrap();
+        assert!(alerts.is_empty());
+        assert_eq!(
+            funnel,
+            Funnel {
+                rejected: 1,
+                no_number: 1,
+                no_match: 1,
+                not_cheap: 1,
+                ..Default::default()
+            }
+        );
     }
 
     #[test]
     fn never_alerts_twice() {
         let conn = db_with_charizard();
         let items = [item("Charizard 4/165 Holo Rare NM", "300.00")];
-        let first = find_deals(&conn, &rules(), &items).unwrap();
+        let (first, _) = find_deals(&conn, &rules(), &items).unwrap();
         db::mark_alerted(&conn, &first[0].item.item_id).unwrap();
-        assert!(find_deals(&conn, &rules(), &items).unwrap().is_empty());
+        let (second, funnel) = find_deals(&conn, &rules(), &items).unwrap();
+        assert!(second.is_empty());
+        assert_eq!(funnel.already_alerted, 1);
+    }
+
+    #[test]
+    fn skips_sellers_outside_eu_when_configured() {
+        let conn = db_with_charizard();
+        let mut us = item("Charizard 4/165 Holo Rare NM", "100.00");
+        us.item_location = Some(crate::ebay::Location {
+            country: Some("US".into()),
+        });
+        let items = [us];
+
+        let mut rules = rules();
+        assert!(rules.eu_seller_only); // the example config's default
+        let (alerts, funnel) = find_deals(&conn, &rules, &items).unwrap();
+        assert!(alerts.is_empty());
+        assert_eq!(funnel.non_eu, 1);
+
+        // Allowed again, the US listing is a deal despite 25% import VAT.
+        rules.eu_seller_only = false;
+        assert_eq!(find_deals(&conn, &rules, &items).unwrap().0.len(), 1);
     }
 }
