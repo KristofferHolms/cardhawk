@@ -51,17 +51,28 @@ pub fn deals_subject(alerts: &[Alert]) -> String {
 pub fn deals_body(alerts: &[Alert]) -> String {
     let mut body = String::new();
     for a in alerts {
+        let graded = a
+            .grade
+            .map(|g| {
+                format!(
+                    "Graded:     {} {} (compared with the raw card's price)\n",
+                    g.grader, g.value
+                )
+            })
+            .unwrap_or_default();
         let _ = write!(
             body,
             "Pokémon · {} ({})\n\
-      eBay title: {}\n\
-      Listing:    {:.0} DKK incl. shipping and any import VAT\n\
-      Reference:  {:.0} DKK (Cardmarket, lowest of trend/30-day avg)\n\
-      Margin:     {:.0}% below reference, ~{:.0} DKK profit after resale costs\n\
-    {}\n\n",
+            eBay title: {}\n\
+            {}\
+            Listing:    {:.0} DKK incl. shipping and any import VAT\n\
+            Reference:  {:.0} DKK (Cardmarket, lowest of trend/30-day avg)\n\
+            Margin:     {:.0}% below reference, ~{:.0} DKK profit after resale costs\n\
+            {}\n\n",
             a.card.name,
             a.card.set_name,
             a.item.title,
+            graded,
             a.deal.cost_dkk,
             a.deal.reference_dkk,
             a.deal.discount_pct,
@@ -106,6 +117,7 @@ mod tests {
                 discount_pct: 42.79,
                 profit_dkk: 937.11,
             },
+            grade: None,
         }
     }
 
@@ -140,5 +152,18 @@ mod tests {
             deals_subject(&[alert(&item), alert(&item)]),
             "cardhawk: 2 deals"
         );
+    }
+    #[test]
+    fn body_marks_graded_cards() {
+        let item = item();
+        let mut graded = alert(&item);
+        graded.grade = Some(crate::matcher::Grade {
+            grader: "PSA",
+            value: 10.0,
+        });
+        let body = deals_body(&[graded]);
+        assert!(body.contains("eBay title: Charizard ex 199/165 Pokemon 151 SIR\nGraded:     PSA 10 (compared with"), "{body}");
+        // Raw cards get no "Graded" line.
+        assert!(!deals_body(&[alert(&item)]).contains("Graded"));
     }
 }

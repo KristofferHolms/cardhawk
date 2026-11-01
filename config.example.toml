@@ -25,6 +25,8 @@ resale_shipping_dkk = 20.0
 import_vat_pct = 25.0
 # Only alert on sellers inside the EU: no VAT or handling fee at delivery, cheaper and faster shipping. Set to false to include e.g. US sellers.
 eu_seller_only = true
+# Also alert on graded slabs (PSA, BGS, CGC, SGC) with at least this grade, compared against the raw card's price. Remove the line to skip graded cards.
+min_graded_grade = 9.0
 
 # DKK per unit of each currency. Fixed for now; live rates are on the roadmap.
 [money.rates_to_dkk]

@@ -26,10 +26,6 @@ pub fn card_number(title: &str) -> Option<CardNumber<'_>> {
 }
 
 const REJECT_WORDS: &[&str] = &[
-    // graded
-    "graded",
-    "slab",
-    "slabbed",
     // more than one card, or the buyer picks one
     "lot",
     "lots",
@@ -72,19 +68,72 @@ const REJECT_WORDS: &[&str] = &[
     "poor",
 ];
 
-const GRADES: &[&str] = &["psa", "bgs", "cgc", "sgc", "beckett"];
+const GRADERS: &[(&str, &str)] = &[
+    ("psa", "PSA"),
+    ("bgs", "BGS"),
+    ("beckett", "BGS"),
+    ("cgc", "CGC"),
+    ("sgc", "SGC"),
+];
+
+const SLAB_WORDS: &[&str] = &["graded", "slab", "slabbed"];
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Grade {
+    pub grader: &'static str,
+    pub value: f64,
+}
+
+#[derive(Debug, PartialEq)]
+pub enum Grading {
+    Raw,
+    Graded(Grade),
+    Unknown,
+}
+
+pub fn grading(title: &str) -> Grading {
+    let lower = title.to_lowercase();
+    let words: Vec<&str> = lower
+        .split(|c: char| !(c.is_alphanumeric() || c == '.'))
+        .map(|w| w.trim_matches('.'))
+        .filter(|w| !w.is_empty())
+        .collect();
+    let mut slab_word = false;
+    for (i, word) in words.iter().enumerate() {
+        for &(token, grader) in GRADERS {
+            let Some(rest) = word.strip_prefix(token) else {
+                continue;
+            };
+            let value = if rest.is_empty() {
+                words[i + 1..].iter().take(3).find_map(|w| parse_grade(w))
+            } else if let Some(value) = parse_grade(rest) {
+                Some(value)
+            } else {
+                continue;
+            };
+            return match value {
+                Some(value) => Grading::Graded(Grade { grader, value }),
+                None => Grading::Unknown,
+            };
+        }
+        slab_word |= SLAB_WORDS.contains(word);
+    }
+    if slab_word {
+        Grading::Unknown
+    } else {
+        Grading::Raw
+    }
+}
+
+fn parse_grade(word: &str) -> Option<f64> {
+    word.parse().ok().filter(|g| (1.0..=10.0).contains(g))
+}
 
 pub fn rejection(title: &str) -> Option<&'static str> {
     let lower = title.to_lowercase();
     for word in lower.split(|c: char| !c.is_alphanumeric()) {
         if let Some(w) = REJECT_WORDS.iter().find(|w| **w == word) {
             return Some(w);
-        }
-        if let Some(g) = GRADES.iter().find(|g| {
-            word.strip_prefix(**g)
-                .is_some_and(|rest| rest.bytes().all(|b| b.is_ascii_digit()))
-        }) {
-            return Some(g);
         }
         if is_multi_quantity(word) {
             return Some("quantity");
@@ -216,11 +265,8 @@ mod tests {
         }
     }
     #[test]
-    fn rejects_graded_lots_foreign_and_fakes() {
+    fn rejects_lots_foreign_and_fakes() {
         let cases = [
-            ("Charizard ex 199/165 Pokemon 151 PSA 10 Gem Mint", "psa"),
-            ("Umbreon VMAX 215/203 BGS9.5 Evolving Skies", "bgs"),
-            ("CGC 9.5 Pikachu ex 238/191", "cgc"),
             ("Pokemon card lot 50 cards holo rares", "lot"),
             ("Japanese Charizard ex 201/165 SV2a", "japanese"),
             ("Pikachu 027/185 Vivid Voltage x4 Playset", "quantity"),
@@ -358,16 +404,12 @@ mod tests {
                 "deu",
             ),
             (
-                "Pokemon TCG PSA 9 Leafeon VMAX 205/203 Evolving Skies Alt Art Secret Holo",
-                "psa",
-            ),
-            (
                 "REVERSE HOLO 4x Luminous Energy x4 - SV02: PAL - 191/193 - Pokemon TCG Playset",
                 "quantity",
             ),
             (
                 "【PSA 10】 Charizard R :1ED [BW6 012/059] Freeze Bolt Pokemon from Japan",
-                "psa",
+                "japan",
             ),
         ];
         for (title, reason) in rejected {
@@ -430,5 +472,48 @@ mod tests {
             "Magmortar",
             "Magmortar LV.X [Torrid Wave | Flame Buster]"
         ));
+    }
+    #[test]
+    fn reads_grades_from_titles() {
+        let graded = |grader, value| Grading::Graded(Grade { grader, value });
+        let cases = [
+            // Real eBay titles.
+            (
+                "Pokemon TCG PSA 9 Leafeon VMAX 205/203 Evolving Skies Alt Art Secret Holo",
+                graded("PSA", 9.0),
+            ),
+            (
+                "CGC 9 MINT Shellder 63/101 EX Dragon Frontiers Reverse Holo Stamped Pokemon Card",
+                graded("CGC", 9.0),
+            ),
+            (
+                "2026 POKEMON ASC EN-ASCENDED HEROES ILLUSTRATION RARE #235 TOGEKISS PSA 10",
+                graded("PSA", 10.0),
+            ),
+            (
+                "May & Munchlax 002 The Pokemon Weekly Snap Bandai Carddass JPN 2005 CGC 9",
+                graded("CGC", 9.0),
+            ),
+            // Common spellings.
+            (
+                "Umbreon VMAX 215/203 BGS9.5 Evolving Skies",
+                graded("BGS", 9.5),
+            ),
+            (
+                "Charizard 4/102 Base Set PSA Gem Mint 10",
+                graded("PSA", 10.0),
+            ),
+            ("Beckett 9.5 Pikachu ex 238/191", graded("BGS", 9.5)),
+            ("Mewtwo 10/102 PSA 7 Near Mint", graded("PSA", 7.0)),
+            // Graded, but which grade?
+            ("Charizard 4/102 PSA slab", Grading::Unknown),
+            ("Graded Charizard ex 199/165", Grading::Unknown),
+            // Raw.
+            ("Psyduck 054/165 Pokémon 151", Grading::Raw),
+            ("Charizard ex 199/165 Pokemon 151 NM", Grading::Raw),
+        ];
+        for (title, expected) in cases {
+            assert_eq!(grading(title), expected, "{title}");
+        }
     }
 }

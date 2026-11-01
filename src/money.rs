@@ -12,6 +12,7 @@ pub struct Money {
     pub min_discount_pct: f64,
     pub min_profit_dkk: f64,
     pub eu_seller_only: bool,
+    pub min_graded_grade: Option<f64>,
 }
 
 #[derive(Debug, PartialEq)]
@@ -85,6 +86,7 @@ mod tests {
             min_discount_pct: 30.0,
             min_profit_dkk: 50.0,
             eu_seller_only: true,
+            min_graded_grade: None,
         }
     }
 
