@@ -121,10 +121,12 @@ mod tests {
             "Margin:     43% below reference, ~937 DKK profit",
             "https://www.ebay.com/itm/1",
         ] {
-            let two = deals_body(&[alert(&item), alert(&item)]);
-            assert_eq!(two, body.repeat(2));
-            assert!(!two.lines().any(|l| l.starts_with(' ')), "{two}");
+            assert!(body.contains(expected), "missing {expected:?} in:\n{body}");
         }
+        // Blocks follow each other cleanly: no stray indentation between deals.
+        let two = deals_body(&[alert(&item), alert(&item)]);
+        assert_eq!(two, body.repeat(2));
+        assert!(!two.lines().any(|l| l.starts_with(' ')), "{two}");
     }
 
     #[test]

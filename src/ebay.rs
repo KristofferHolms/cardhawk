@@ -139,13 +139,14 @@ impl Item {
     pub fn cost_dkk(&self, money: &Money) -> Option<f64> {
         let shipping = self.shipping_options.first()?.shipping_cost.as_ref()?;
         let total = self.price.to_dkk(money)? + shipping.to_dkk(money)?;
-        let country = self.item_location.as_ref()?.country.as_deref()?;
-
-        if money::is_eu(country) {
+        if money::is_eu(self.country()?) {
             Some(total)
         } else {
             Some(total * (1.0 + money.import_vat_pct / 100.0))
         }
+    }
+    pub fn country(&self) -> Option<&str> {
+        self.item_location.as_ref()?.country.as_deref()
     }
 }
 

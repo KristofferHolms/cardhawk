@@ -23,6 +23,8 @@ cardmarket_fee_pct = 5.0
 # What it cost you to ship a card to a Cardmarket buyer.
 resale_shipping_dkk = 20.0
 import_vat_pct = 25.0
+# Only alert on sellers inside the EU: no VAT or handling fee at delivery, cheaper and faster shipping. Set to false to include e.g. US sellers.
+eu_seller_only = true
 
 # DKK per unit of each currency. Fixed for now; live rates are on the roadmap.
 [money.rates_to_dkk]
