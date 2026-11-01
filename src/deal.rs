@@ -2,7 +2,7 @@ use rusqlite::Connection;
 
 use crate::db::{self, Candidate};
 use crate::ebay::Item;
-use crate::matcher;
+use crate::matcher::{self, Grade, Grading};
 use crate::money::{self, Deal, Money};
 
 #[derive(Debug)]
@@ -10,6 +10,7 @@ pub struct Alert<'a> {
     pub item: &'a Item,
     pub card: Candidate,
     pub deal: Deal,
+    pub grade: Option<Grade>,
 }
 
 #[derive(Debug, Default, PartialEq)]
@@ -22,16 +23,18 @@ pub struct Funnel {
     pub no_cost: usize,
     pub not_cheap: usize,
     pub already_alerted: usize,
+    pub low_grade: usize,
 }
 
 impl std::fmt::Display for Funnel {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         write!(
             f,
-            "rejected {}, non-EU {}, no number {}, no match {}, no reliable price {}, \
+            "rejected {}, non-EU {}, graded below minimum {}, no number {}, no match {}, no reliable price {}, \
                  unknown cost {}, not cheap enough {}, already alerted {}",
             self.rejected,
             self.non_eu,
+            self.low_grade,
             self.no_number,
             self.no_match,
             self.no_price,
@@ -58,6 +61,16 @@ pub fn find_deals<'a>(
             funnel.non_eu += 1;
             continue;
         }
+        let grade = match matcher::grading(&item.title) {
+            Grading::Raw => None,
+            Grading::Graded(g) if rules.min_graded_grade.is_some_and(|min| g.value >= min) => {
+                Some(g)
+            }
+            Grading::Graded(_) | Grading::Unknown => {
+                funnel.low_grade += 1;
+                continue;
+            }
+        };
         let Some(number) = matcher::card_number(&item.title) else {
             funnel.no_number += 1;
             continue;
@@ -91,6 +104,7 @@ pub fn find_deals<'a>(
             item,
             card: first.clone(),
             deal,
+            grade,
         });
     }
     Ok((alerts, funnel))
@@ -168,7 +182,7 @@ mod tests {
         let conn = db_with_charizard();
         let items = [
             item("Charizard 4/165 Holo Rare NM", "600.00"), // only 8% below
-            item("Charizard 4/165 PSA 10", "300.00"),       // graded
+            item("Charizard 4/165 PSA 7", "300.00"),        // grade too low
             item("Blastoise 2/102 Base Set Holo", "300.00"), // not in db
             item("Charizard Holo Rare NM", "300.00"),       // no number
         ];
@@ -177,7 +191,7 @@ mod tests {
         assert_eq!(
             funnel,
             Funnel {
-                rejected: 1,
+                low_grade: 1,
                 no_number: 1,
                 no_match: 1,
                 not_cheap: 1,
@@ -215,5 +229,29 @@ mod tests {
         // Allowed again, the US listing is a deal despite 25% import VAT.
         rules.eu_seller_only = false;
         assert_eq!(find_deals(&conn, &rules, &items).unwrap().0.len(), 1);
+    }
+    #[test]
+    fn high_grade_slab_is_compared_with_raw_price() {
+        let conn = db_with_charizard();
+        let items = [item("Charizard 4/165 Holo PSA 10 Gem Mint", "300.00")];
+
+        // The example config allows grade 9 and up.
+        let (alerts, _) = find_deals(&conn, &rules(), &items).unwrap();
+        assert_eq!(alerts.len(), 1);
+        assert_eq!(
+            alerts[0].grade,
+            Some(Grade {
+                grader: "PSA",
+                value: 10.0
+            })
+        );
+        assert!((alerts[0].deal.reference_dkk - 671.40).abs() < 0.01); // raw price
+
+        // Without the setting, graded cards are skipped.
+        let mut rules = rules();
+        rules.min_graded_grade = None;
+        let (alerts, funnel) = find_deals(&conn, &rules, &items).unwrap();
+        assert!(alerts.is_empty());
+        assert_eq!(funnel.low_grade, 1);
     }
 }
