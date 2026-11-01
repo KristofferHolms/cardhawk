@@ -8,18 +8,78 @@ mod matcher;
 mod money;
 mod tcgdex;
 
+use std::error::Error;
+use std::process::ExitCode;
 use std::time::{SystemTime, UNIX_EPOCH};
+
+use config::Config;
 
 /// Cardmarket publishes once a day; refresh a bit sooner so a late file isn't missed.
 const REFRESH_AFTER_SECS: u64 = 20 * 3600;
+/// While a run keeps failing, email about it at most this often.
+const ERROR_EMAIL_COOLDOWN_SECS: u64 = 12 * 3600;
 
 #[tokio::main(flavor = "current_thread")]
-async fn main() -> Result<(), Box<dyn std::error::Error>> {
+async fn main() -> ExitCode {
     let config_path = std::env::args()
         .nth(1)
         .unwrap_or_else(|| "config.toml".into());
-    let config = config::load(&config_path)?;
+    // Without a config there is no email address to report to.
+    let config = match config::load(&config_path) {
+        Ok(config) => config,
+        Err(e) => {
+            eprintln!("cardhawk: {e}");
+            return ExitCode::FAILURE;
+        }
+    };
 
+    match run(&config).await {
+        Ok(()) => ExitCode::SUCCESS,
+        Err(e) => {
+            eprintln!("cardhawk: {e}");
+            if let Err(mail_error) = report_error(&config, &*e).await {
+                eprintln!("cardhawk: could not send error email: {mail_error}");
+            }
+            ExitCode::FAILURE
+        }
+    }
+}
+
+/// Emails the error unless one was sent within the cooldown. A database that
+/// can't be read doesn't block the email: better a duplicate than silence.
+async fn report_error(config: &Config, error: &dyn Error) -> Result<(), Box<dyn Error>> {
+    let now = unix_now()?;
+    let conn = db::open(&config.db_path).ok();
+    let last = conn
+        .as_ref()
+        .and_then(|c| db::get_state(c, "error_emailed").ok().flatten())
+        .and_then(|s| s.parse().ok());
+    if !cooldown_over(now, last) {
+        return Ok(());
+    }
+    let body = format!(
+        "cardhawk failed and will try again next run.\n\n{error}\n\nDetails:\n{error:?}\n\n\
+         While it keeps failing you get at most one email per {} hours.",
+        ERROR_EMAIL_COOLDOWN_SECS / 3600
+    );
+    email::send(&config.email, "cardhawk: run failed", body).await?;
+    if let Some(conn) = conn {
+        db::set_state(&conn, "error_emailed", &now.to_string())?;
+    }
+    Ok(())
+}
+
+/// `last` is when the previous error email went out (Unix seconds), if any.
+fn cooldown_over(now: u64, last: Option<u64>) -> bool {
+    last.is_none_or(|last| now.saturating_sub(last) >= ERROR_EMAIL_COOLDOWN_SECS)
+}
+
+fn unix_now() -> Result<u64, Box<dyn Error>> {
+    Ok(SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs())
+}
+
+/// One full run: refresh reference data if stale, fetch new listings, email deals.
+async fn run(config: &Config) -> Result<(), Box<dyn Error>> {
     let client = reqwest::Client::builder()
         .user_agent(concat!("cardhawk/", env!("CARGO_PKG_VERSION")))
         .timeout(std::time::Duration::from_secs(60))
@@ -27,7 +87,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut conn = db::open(&config.db_path)?;
 
     // Reference data: at most once a day.
-    let now = SystemTime::now().duration_since(UNIX_EPOCH)?.as_secs();
+    let now = unix_now()?;
     let refreshed: u64 = db::get_state(&conn, "reference_refreshed")?
         .and_then(|s| s.parse().ok())
         .unwrap_or(0);
@@ -69,5 +129,22 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         items.len(),
         alerts.len()
     );
+    // Working again: the next failure is reported right away.
+    db::set_state(&conn, "error_emailed", "0")?;
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn error_email_cooldown() {
+        let hour = 3600;
+        assert!(cooldown_over(100 * hour, None)); // never sent
+        assert!(cooldown_over(100 * hour, Some(0))); // reset after a good run
+        assert!(!cooldown_over(100 * hour, Some(99 * hour))); // sent an hour ago
+        assert!(!cooldown_over(100 * hour, Some(89 * hour))); // 11 hours ago
+        assert!(cooldown_over(100 * hour, Some(88 * hour))); // 12 hours ago
+    }
 }
