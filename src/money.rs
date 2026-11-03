@@ -1,3 +1,4 @@
+use crate::ebay::Condition;
 use std::collections::HashMap;
 
 use serde::Deserialize;
@@ -13,6 +14,27 @@ pub struct Money {
     pub min_profit_dkk: f64,
     pub eu_seller_only: bool,
     pub min_graded_grade: Option<f64>,
+    pub condition_factors: ConditionFactors,
+}
+
+#[derive(Debug, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ConditionFactors {
+    pub near_mint: f64,
+    pub excellent: f64,
+    pub very_good: f64,
+    pub poor: f64,
+}
+
+impl ConditionFactors {
+    pub fn get(&self, condition: Condition) -> f64 {
+        match condition {
+            Condition::NearMint => self.near_mint,
+            Condition::Excellent => self.excellent,
+            Condition::VeryGood => self.very_good,
+            Condition::Poor => self.poor,
+        }
+    }
 }
 
 #[derive(Debug, PartialEq)]
@@ -87,6 +109,12 @@ mod tests {
             min_profit_dkk: 50.0,
             eu_seller_only: true,
             min_graded_grade: None,
+            condition_factors: ConditionFactors {
+                near_mint: 1.0,
+                excellent: 0.8,
+                very_good: 0.6,
+                poor: 0.0,
+            },
         }
     }
 

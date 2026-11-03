@@ -1,6 +1,7 @@
 use std::fmt::Write;
 
 use lettre::message::Mailbox;
+use lettre::message::header::ContentType;
 use lettre::transport::smtp::authentication::Credentials;
 use lettre::{AsyncSmtpTransport, AsyncTransport, Message, Tokio1Executor};
 
@@ -26,6 +27,7 @@ pub async fn send(
         .from(config.username.parse::<Mailbox>()?)
         .to(config.to.parse::<Mailbox>()?)
         .subject(subject)
+        .header(ContentType::TEXT_PLAIN)
         .body(body)?;
     AsyncSmtpTransport::<Tokio1Executor>::relay(&config.smtp_host)?
         .credentials(Credentials::new(
@@ -60,11 +62,15 @@ pub fn deals_body(alerts: &[Alert]) -> String {
                 )
             })
             .unwrap_or_default();
+        let condition = a
+            .condition
+            .map(|c| format!("Condition:  {c} (reference adjusted for it)\n"))
+            .unwrap_or_default();
         let _ = write!(
             body,
             "Pokémon · {} ({})\n\
             eBay title: {}\n\
-            {}\
+            {}{}\
             Listing:    {:.0} DKK incl. shipping and any import VAT\n\
             Reference:  {:.0} DKK (Cardmarket, lowest of trend/30-day avg)\n\
             Margin:     {:.0}% below reference, ~{:.0} DKK profit after resale costs\n\
@@ -73,6 +79,7 @@ pub fn deals_body(alerts: &[Alert]) -> String {
             a.card.set_name,
             a.item.title,
             graded,
+            condition,
             a.deal.cost_dkk,
             a.deal.reference_dkk,
             a.deal.discount_pct,
@@ -118,6 +125,7 @@ mod tests {
                 profit_dkk: 937.11,
             },
             grade: None,
+            condition: None,
         }
     }
 
@@ -165,5 +173,18 @@ mod tests {
         assert!(body.contains("eBay title: Charizard ex 199/165 Pokemon 151 SIR\nGraded:     PSA 10 (compared with"), "{body}");
         // Raw cards get no "Graded" line.
         assert!(!deals_body(&[alert(&item)]).contains("Graded"));
+    }
+    #[test]
+    fn body_shows_condition() {
+        let item = item();
+        let mut played = alert(&item);
+        played.condition = Some(crate::ebay::Condition::Excellent);
+        let body = deals_body(&[played]);
+        assert!(
+            body.contains(
+                "\nCondition:  Lightly played (Excellent) (reference adjusted for it)\nListing:"
+            ),
+            "{body}"
+        );
     }
 }

@@ -1,0 +1,30 @@
+{
+  "itemId": "v1|407337390756|0",
+  "title": "Bulbasaur 77/132 Secret Wonders Pokemon S494",
+  "condition": "Ungraded",
+  "conditionId": "4000",
+  "conditionDescriptors": [
+    {
+      "name": "Card Condition",
+      "values": [
+        {
+          "content": "Lightly played (Excellent)",
+          "additionalInfo": [
+            "Moderate surface scuffing",
+            "Fuzzy corners",
+            "Moderate edge chipping"
+          ]
+        }
+      ]
+    }
+  ],
+  "price": {
+    "value": "16.63",
+    "currency": "DKK",
+    "convertedFromValue": "2.49",
+    "convertedFromCurrency": "USD"
+  },
+  "itemLocation": {
+    "country": "US"
+  }
+}

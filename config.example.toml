@@ -24,9 +24,15 @@ cardmarket_fee_pct = 5.0
 resale_shipping_dkk = 20.0
 import_vat_pct = 25.0
 # Only alert on sellers inside the EU: no VAT or handling fee at delivery, cheaper and faster shipping. Set to false to include e.g. US sellers.
-eu_seller_only = true
+eu_seller_only = false
 # Also alert on graded slabs (PSA, BGS, CGC, SGC) with at least this grade, compared against the raw card's price. Remove the line to skip graded cards.
 min_graded_grade = 9.0
+# A raw card's reference price is multiplied by the factor for its eBay condition. Cardmarket's price average all conditions; these are rough guesses.
+[money.condition_factors]
+near_mint = 1.0
+excellent = 0.8 # "Lightly played" about Cardmarket EX/LP
+very_good = 0.6 # "Moderately player", about Cardmarket MP
+poor = 0.0 # "Heaviliy played": never a deal
 
 # DKK per unit of each currency. Fixed for now; live rates are on the roadmap.
 [money.rates_to_dkk]

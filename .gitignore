@@ -3,3 +3,6 @@ CLAUDE.*
 config.toml
 *.db
 data/
+TODO.md
+
+.DS_Store

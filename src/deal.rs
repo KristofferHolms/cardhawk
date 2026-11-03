@@ -1,7 +1,7 @@
 use rusqlite::Connection;
 
 use crate::db::{self, Candidate};
-use crate::ebay::Item;
+use crate::ebay::{Condition, Item};
 use crate::matcher::{self, Grade, Grading};
 use crate::money::{self, Deal, Money};
 
@@ -11,6 +11,7 @@ pub struct Alert<'a> {
     pub card: Candidate,
     pub deal: Deal,
     pub grade: Option<Grade>,
+    pub condition: Option<Condition>,
 }
 
 #[derive(Debug, Default, PartialEq)]
@@ -24,6 +25,8 @@ pub struct Funnel {
     pub not_cheap: usize,
     pub already_alerted: usize,
     pub low_grade: usize,
+    pub unknown_condition: usize,
+    pub too_played: usize,
 }
 
 impl std::fmt::Display for Funnel {
@@ -31,7 +34,7 @@ impl std::fmt::Display for Funnel {
         write!(
             f,
             "rejected {}, non-EU {}, graded below minimum {}, no number {}, no match {}, no reliable price {}, \
-                 unknown cost {}, not cheap enough {}, already alerted {}",
+                 unknown cost {}, not cheap enough {}, already alerted {}, unknown condition {}, not cheap enough for its condition {}",
             self.rejected,
             self.non_eu,
             self.low_grade,
@@ -41,6 +44,8 @@ impl std::fmt::Display for Funnel {
             self.no_cost,
             self.not_cheap,
             self.already_alerted,
+            self.unknown_condition,
+            self.too_played,
         )
     }
 }
@@ -105,9 +110,30 @@ pub fn find_deals<'a>(
             card: first.clone(),
             deal,
             grade,
+            condition: None,
         });
     }
     Ok((alerts, funnel))
+}
+
+pub fn with_condition<'a>(
+    rules: &Money,
+    mut alert: Alert<'a>,
+    condition: Option<Condition>,
+    funnel: &mut Funnel,
+) -> Option<Alert<'a>> {
+    let Some(condition) = condition else {
+        funnel.unknown_condition += 1;
+        return None;
+    };
+    let reference = alert.deal.reference_dkk * rules.condition_factors.get(condition);
+    let Some(deal) = rules.deal(alert.deal.cost_dkk, reference) else {
+        funnel.too_played += 1;
+        return None;
+    };
+    alert.deal = deal;
+    alert.condition = Some(condition);
+    Some(alert)
 }
 
 #[cfg(test)]
@@ -221,7 +247,7 @@ mod tests {
         let items = [us];
 
         let mut rules = rules();
-        assert!(rules.eu_seller_only); // the example config's default
+        rules.eu_seller_only = true;
         let (alerts, funnel) = find_deals(&conn, &rules, &items).unwrap();
         assert!(alerts.is_empty());
         assert_eq!(funnel.non_eu, 1);
@@ -253,5 +279,35 @@ mod tests {
         let (alerts, funnel) = find_deals(&conn, &rules, &items).unwrap();
         assert!(alerts.is_empty());
         assert_eq!(funnel.low_grade, 1);
+    }
+    #[test]
+    fn condition_lowers_the_reference() {
+        let conn = db_with_charizard();
+        let rules = rules();
+        // Reference 671.40 DKK; cost 320 DKK.
+        let items = [item("Charizard 4/165 Holo Rare", "300.00")];
+        let alert = || find_deals(&conn, &rules, &items).unwrap().0.remove(0);
+        let mut funnel = Funnel::default();
+
+        let nm = with_condition(&rules, alert(), Some(Condition::NearMint), &mut funnel).unwrap();
+        assert!((nm.deal.reference_dkk - 671.40).abs() < 0.01);
+        assert_eq!(nm.condition, Some(Condition::NearMint));
+
+        // Lightly played: 671.40 * 0.8 = 537.12, still 40% below.
+        let lp = with_condition(&rules, alert(), Some(Condition::Excellent), &mut funnel).unwrap();
+        assert!((lp.deal.reference_dkk - 537.12).abs() < 0.01);
+
+        // Moderately played: 402.84, only 21% below. Heavily played: never.
+        assert!(with_condition(&rules, alert(), Some(Condition::VeryGood), &mut funnel).is_none());
+        assert!(with_condition(&rules, alert(), Some(Condition::Poor), &mut funnel).is_none());
+        assert!(with_condition(&rules, alert(), None, &mut funnel).is_none());
+        assert_eq!(
+            funnel,
+            Funnel {
+                too_played: 2,
+                unknown_condition: 1,
+                ..Default::default()
+            }
+        );
     }
 }
