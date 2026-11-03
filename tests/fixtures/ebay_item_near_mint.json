@@ -1,0 +1,28 @@
+{
+  "itemId": "v1|407337390725|0",
+  "title": "Mega Mawile ex 094/132 Me01: Mega Evolution Holo Pokemon",
+  "condition": "Ungraded",
+  "conditionId": "4000",
+  "conditionDescriptors": [
+    {
+      "name": "Card Condition",
+      "values": [
+        {
+          "content": "Near mint or better",
+          "additionalInfo": [
+            "Minor corner and edge wear"
+          ]
+        }
+      ]
+    }
+  ],
+  "price": {
+    "value": "9.29",
+    "currency": "DKK",
+    "convertedFromValue": "1.39",
+    "convertedFromCurrency": "USD"
+  },
+  "itemLocation": {
+    "country": "US"
+  }
+}

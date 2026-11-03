@@ -110,7 +110,29 @@ async fn run(config: &Config) -> Result<(), Box<dyn Error>> {
     let since = db::get_state(&conn, "ebay_since")?;
     let items = ebay::new_listings(&client, &token, since.as_deref()).await?;
 
-    let (alerts, funnel) = deal::find_deals(&conn, &config.money, &items)?;
+    let (candidates, mut funnel) = deal::find_deals(&conn, &config.money, &items)?;
+    // Only cards that look like deals at Near Mint cost a condition lookup.
+    let mut alerts = Vec::with_capacity(candidates.len());
+    for alert in candidates {
+        if alert.grade.is_some() {
+            alerts.push(alert); // a slab's grade is its condition
+            continue;
+        }
+        // A failed lookup (e.g. the listing just sold) skips only this listing.
+        let condition = ebay::condition(&client, &token, &alert.item.item_id)
+            .await
+            .unwrap_or_else(|e| {
+                eprintln!("cardhawk: condition of {}: {e}", alert.item.item_id);
+                None
+            });
+        alerts.extend(deal::with_condition(
+            &config.money,
+            alert,
+            condition,
+            &mut funnel,
+        ));
+    }
+
     if !alerts.is_empty() {
         let body = email::deals_body(&alerts);
         print!("{body}");

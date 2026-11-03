@@ -4,6 +4,7 @@ use crate::money::{self, Money};
 
 const TOKEN_URL: &str = "https://api.ebay.com/identity/v1/oauth2/token";
 const SEARCH_URL: &str = "https://api.ebay.com/buy/browse/v1/item_summary/search";
+const ITEM_URL: &str = "https://api.ebay.com/buy/browse/v1/item";
 
 /// eBay category "Pokémon Individual Cards".
 const POKEMON_SINGLES: &str = "183454";
@@ -58,7 +59,7 @@ pub async fn new_listings(
         let page: SearchPage = request
             .bearer_auth(token)
             .header("X-EBAY-C-MARKETPLACE-ID", "EBAY_US")
-            .header("X-EBAY-ENDUSERCTX", "contextualLocation=country=DK")
+            .header("X-EBAY-C-ENDUSERCTX", "contextualLocation=country=DK")
             .send()
             .await?
             .error_for_status()?
@@ -71,6 +72,23 @@ pub async fn new_listings(
     }
     dedup_by_id(&mut items);
     Ok(items)
+}
+
+pub async fn condition(
+    client: &reqwest::Client,
+    token: &str,
+    item_id: &str,
+) -> reqwest::Result<Option<Condition>> {
+    let detail: ItemDetail = client
+        .get(format!("{ITEM_URL}/{}", item_id.replace('|', "%7C")))
+        .bearer_auth(token)
+        .header("X-EBAY-C-MARKETPLACE-ID", "EBAY_US")
+        .send()
+        .await?
+        .error_for_status()?
+        .json()
+        .await?;
+    Ok(detail.condition())
 }
 
 fn dedup_by_id(items: &mut Vec<Item>) {
@@ -127,6 +145,63 @@ pub struct ShippingOptions {
 #[derive(Debug, Deserialize)]
 pub struct Location {
     pub country: Option<String>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Condition {
+    NearMint,
+    Excellent,
+    VeryGood,
+    Poor,
+}
+
+impl std::fmt::Display for Condition {
+    fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
+        f.write_str(match self {
+            Condition::NearMint => "Near mint or better",
+            Condition::Excellent => "Lightly played (Excellent)",
+            Condition::VeryGood => "Moderately played (Very good)",
+            Condition::Poor => "Heavily played (Poor)",
+        })
+    }
+}
+
+#[derive(Deserialize)]
+#[serde(rename_all = "camelCase")]
+struct ItemDetail {
+    #[serde(default)]
+    condition_descriptors: Vec<Descriptor>,
+}
+
+#[derive(Deserialize)]
+struct Descriptor {
+    name: String,
+    #[serde(default)]
+    values: Vec<DescriptorValue>,
+}
+
+#[derive(Deserialize)]
+struct DescriptorValue {
+    content: String,
+}
+
+impl ItemDetail {
+    fn condition(&self) -> Option<Condition> {
+        let descriptor = self
+            .condition_descriptors
+            .iter()
+            .find(|d| d.name == "Card Condition")?;
+        let text = descriptor.values.first()?.content.to_lowercase();
+        [
+            ("near mint", Condition::NearMint),
+            ("lightly played", Condition::Excellent),
+            ("moderately played", Condition::VeryGood),
+            ("heavily played", Condition::Poor),
+        ]
+        .into_iter()
+        .find(|(prefix, _)| text.starts_with(prefix))
+        .map(|(_, c)| c)
+    }
 }
 
 impl Amount {
@@ -223,5 +298,32 @@ mod tests {
         dedup_by_id(&mut items);
         assert_eq!(items.len(), 50);
         assert_eq!(items[0].item_id, "v1|128166024626|0");
+    }
+    #[test]
+    fn reads_card_condition() {
+        let detail = |json| {
+            serde_json::from_str::<ItemDetail>(json)
+                .unwrap()
+                .condition()
+        };
+        assert_eq!(
+            detail(include_str!("../tests/fixtures/ebay_item_near_mint.json")),
+            Some(Condition::NearMint)
+        );
+        assert_eq!(
+            detail(include_str!(
+                "../tests/fixtures/ebay_item_lightly_played.json"
+            )),
+            Some(Condition::Excellent)
+        );
+        // Spelled differently by some sellers' tools.
+        assert_eq!(
+            detail(
+                r#"{"conditionDescriptors": [{"name": "Card Condition", "values": [{"content": "Near Mint or Better"}]}]}"#
+            ),
+            Some(Condition::NearMint)
+        );
+        // Older listings and slabs have no card condition.
+        assert_eq!(detail("{}"), None);
     }
 }
