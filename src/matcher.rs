@@ -197,6 +197,18 @@ fn is_wrong_reprint(title: &str, c: &Candidate) -> bool {
             .any(|s| c.set_name.contains(s))
 }
 
+pub fn attacks_match(attacks: &[String], cardmarket_name: &str) -> bool {
+    let Some(start) = cardmarket_name.rfind(" [") else {
+        return true;
+    };
+    let listed: Vec<String> = cardmarket_name[start + 2..]
+        .trim_end_matches(']')
+        .split('|')
+        .map(normalize)
+        .collect();
+    attacks.iter().all(|a| listed.contains(&normalize(a)))
+}
+
 fn normalize(s: &str) -> String {
     let mut out = String::with_capacity(s.len() + 2);
     out.push(' ');
@@ -547,5 +559,31 @@ mod tests {
             picked("Shining Celebi 106/105 Neo Destiny Holo", &celebi),
             [274449]
         );
+    }
+    #[test]
+    fn attacks_must_match_the_cardmarket_product() {
+        let attacks = |names: &[&str]| names.iter().map(|n| n.to_string()).collect::<Vec<_>>();
+        // Base Set Charizard: Energy Burn is a Pokémon Power, not an attack.
+        assert!(attacks_match(
+            &attacks(&["Fire Spin"]),
+            "Charizard [Energy Burn | Fire Spin]"
+        ));
+        // Real: TCGdex links Hidden Fates 9/68 to the Shiny Vault reprint of another card.
+        let hidden_fates = attacks(&["Flamethrower", "Flare Blitz GX"]);
+        assert!(attacks_match(
+            &hidden_fates,
+            "Charizard GX [Flamethrower | Flare Blitz GX]"
+        ));
+        assert!(!attacks_match(
+            &hidden_fates,
+            "Charizard GX [Wing Attack | Crimson Storm | Raging Out GX]"
+        ));
+        // Spelling differences are normalized; trainers can't be checked.
+        assert!(attacks_match(
+            &attacks(&["Let's Eat Together"]),
+            "Pikachu [Let's Eat Together]"
+        ));
+        assert!(attacks_match(&attacks(&[]), "Pikachu [Gnaw]"));
+        assert!(attacks_match(&attacks(&["Gnaw"]), "Professor's Research"));
     }
 }

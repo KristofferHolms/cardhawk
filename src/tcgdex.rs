@@ -55,6 +55,13 @@ pub struct Card {
     #[serde(rename = "variants_detailed", default)]
     pub variants_detailed: Vec<Variant>,
     pub third_party: Option<ThirdParty>,
+    #[serde(default)]
+    pub attacks: Vec<Attack>,
+}
+
+#[derive(Debug, Deserialize)]
+pub struct Attack {
+    pub name: String,
 }
 
 #[derive(Debug, Deserialize)]
@@ -92,6 +99,11 @@ impl Card {
         ids.dedup();
         ids
     }
+}
+
+pub async fn attacks(client: &reqwest::Client, card_id: &str) -> reqwest::Result<Vec<String>> {
+    let card: Card = get(client, &format!("cards/{card_id}")).await?;
+    Ok(card.attacks.into_iter().map(|a| a.name).collect())
 }
 
 async fn get<T: DeserializeOwned>(client: &reqwest::Client, path: &str) -> reqwest::Result<T> {
@@ -208,5 +220,15 @@ mod tests {
             serde_json::from_str(include_str!("../tests/fixtures/tcgdex_card_np-1.json")).unwrap();
         assert_eq!(card.name, "Kyogre ex");
         assert!(card.cardmarket_ids().is_empty());
+    }
+    #[test]
+    fn reads_attack_names() {
+        let card: Card =
+            serde_json::from_str(include_str!("../tests/fixtures/tcgdex_card_sm115-9.json"))
+                .unwrap();
+        let names: Vec<&str> = card.attacks.iter().map(|a| a.name.as_str()).collect();
+        assert_eq!(names, ["Flamethrower", "Flare Blitz GX"]);
+        // The wrong link this check exists for (a Shiny Vault reprint's product).
+        assert_eq!(card.cardmarket_ids(), [381243]);
     }
 }
