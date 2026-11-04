@@ -188,9 +188,13 @@ fn same_card(tcgdex_name: &str, cardmarket_name: &str) -> bool {
             ours.contains(w) || HARMLESS_EXTRAS.contains(w) || w.bytes().all(|b| b.is_ascii_digit())
         })
 }
+const REPRINT_WORDS: &[&str] = &[" celebrations ", " celebration ", " classic collection "];
 
 fn is_wrong_reprint(title: &str, c: &Candidate) -> bool {
-    title.contains(" celebrations ") && !c.set_name.contains("Celebrations")
+    REPRINT_WORDS.iter().any(|w| title.contains(w))
+        && !["Celebration", "Classic Collection"]
+            .iter()
+            .any(|s| c.set_name.contains(s))
 }
 
 fn normalize(s: &str) -> String {
@@ -515,5 +519,33 @@ mod tests {
         for (title, expected) in cases {
             assert_eq!(grading(title), expected, "{title}");
         }
+    }
+    #[test]
+    fn classic_collection_reprints_do_not_match_vintage_cards() {
+        let celebi = [Candidate {
+            card_id: "neo4-106".into(),
+            name: "Shining Celebi".into(),
+            set_name: "Neo Destiny".into(),
+            id_product: 274449,
+            cm_name: "Shining Celebi [Healing Water | Miracle Leaf]".into(),
+        }];
+        let lugia = [Candidate {
+            card_id: "ecard2-149".into(),
+            name: "Lugia".into(),
+            set_name: "Aquapolis".into(),
+            id_product: 274980,
+            cm_name: "Lugia [Crystal Type | Psychic | Steam Blast]".into(),
+        }];
+        // Real eBay titles, alerted against the originals' prices.
+        let title = "Pokemon Shining Celebi 106/105 Holofoil NM Classic Collection";
+        assert!(pick(title, &celebi).is_empty());
+        let title =
+            "Crystal Lugia 149/147 30th Celebration Classic Collection Pokemon Card Holo NM";
+        assert!(pick(title, &lugia).is_empty());
+        // The originals still match.
+        assert_eq!(
+            picked("Shining Celebi 106/105 Neo Destiny Holo", &celebi),
+            [274449]
+        );
     }
 }
