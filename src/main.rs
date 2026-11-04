@@ -111,9 +111,20 @@ async fn run(config: &Config) -> Result<(), Box<dyn Error>> {
     let items = ebay::new_listings(&client, &token, since.as_deref()).await?;
 
     let (candidates, mut funnel) = deal::find_deals(&conn, &config.money, &items)?;
-    // Only cards that look like deals at Near Mint cost a condition lookup.
+    // Only cards that look like deals at Near Mint cost a TCGdex and a condition lookup.
     let mut alerts = Vec::with_capacity(candidates.len());
     for alert in candidates {
+        match tcgdex::attacks(&client, &alert.card.card_id).await {
+            Ok(attacks) if matcher::attacks_match(&attacks, &alert.card.cm_name) => {}
+            Ok(_) => {
+                funnel.wrong_product += 1;
+                continue;
+            }
+            Err(e) => {
+                eprintln!("cardhawk: attacks of {}: {e}", alert.card.card_id);
+                continue;
+            }
+        }
         if alert.grade.is_some() {
             alerts.push(alert); // a slab's grade is its condition
             continue;

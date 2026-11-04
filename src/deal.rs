@@ -27,6 +27,7 @@ pub struct Funnel {
     pub low_grade: usize,
     pub unknown_condition: usize,
     pub too_played: usize,
+    pub wrong_product: usize,
 }
 
 impl std::fmt::Display for Funnel {
@@ -34,7 +35,7 @@ impl std::fmt::Display for Funnel {
         write!(
             f,
             "rejected {}, non-EU {}, graded below minimum {}, no number {}, no match {}, no reliable price {}, \
-                 unknown cost {}, not cheap enough {}, already alerted {}, unknown condition {}, not cheap enough for its condition {}",
+                 unknown cost {}, not cheap enough {}, already alerted {}, unknown condition {}, not cheap enough for its condition {}, wrong Cardmarket product {}",
             self.rejected,
             self.non_eu,
             self.low_grade,
@@ -46,6 +47,7 @@ impl std::fmt::Display for Funnel {
             self.already_alerted,
             self.unknown_condition,
             self.too_played,
+            self.wrong_product,
         )
     }
 }
