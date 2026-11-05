@@ -6,6 +6,7 @@ mod ebay;
 mod email;
 mod matcher;
 mod money;
+mod sealed;
 mod tcgdex;
 
 use std::error::Error;
