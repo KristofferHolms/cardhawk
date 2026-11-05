@@ -12,9 +12,12 @@ pub struct Money {
     pub import_vat_pct: f64,
     pub min_discount_pct: f64,
     pub min_profit_dkk: f64,
+    pub max_discount_pct: Option<f64>,
     pub eu_seller_only: bool,
     pub min_graded_grade: Option<f64>,
     pub condition_factors: ConditionFactors,
+    #[serde(default)]
+    pub sealed: bool,
 }
 
 #[derive(Debug, Deserialize)]
@@ -58,14 +61,14 @@ impl Money {
         let resale_dkk = reference_dkk * (1.0 - self.cardmarket_fee_pct / 100.0);
         let profit_dkk = resale_dkk - self.resale_shipping_dkk - cost_dkk;
 
-        (discount_pct >= self.min_discount_pct && profit_dkk >= self.min_profit_dkk).then_some(
-            Deal {
+        let plausible = self.max_discount_pct.is_none_or(|max| discount_pct <= max);
+        (discount_pct >= self.min_discount_pct && profit_dkk >= self.min_profit_dkk && plausible)
+            .then_some(Deal {
                 cost_dkk,
                 reference_dkk,
                 discount_pct,
                 profit_dkk,
-            },
-        )
+            })
     }
 }
 
@@ -107,6 +110,7 @@ mod tests {
             import_vat_pct: 25.0,
             min_discount_pct: 30.0,
             min_profit_dkk: 50.0,
+            max_discount_pct: None,
             eu_seller_only: true,
             min_graded_grade: None,
             condition_factors: ConditionFactors {
@@ -115,6 +119,7 @@ mod tests {
                 very_good: 0.6,
                 poor: 0.0,
             },
+            sealed: false,
         }
     }
 
@@ -171,5 +176,15 @@ mod tests {
         );
         assert_eq!(reference_eur(&[(None, Some(0.0))]), None);
         assert_eq!(reference_eur(&[]), None);
+    }
+    #[test]
+    fn too_good_to_be_true_is_not_a_deal() {
+        let mut m = money();
+        m.max_discount_pct = Some(60.0);
+        // Real: Magikarp IR 46% below passes...
+        assert!(m.deal(777.0, 1448.0).is_some());
+        // ...a scam "booster box" 68% below and a mismatched Charizard GX 93% below don't.
+        assert_eq!(m.deal(425.0, 1340.0), None);
+        assert_eq!(m.deal(242.0, 3366.0), None);
     }
 }

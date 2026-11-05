@@ -10,6 +10,7 @@ const ALIASES: &[(&str, &str)] = &[
     (" booster display ", " booster box "),
     (" 30th anniversary ", " 30th celebration "),
     (" 30th celebrations ", " 30th celebration "),
+    (" 30th celebration celebrations ", " 30th celebration "),
     (" scarlet violet base set ", " scarlet violet "),
     (" sword shield base set ", " sword shield "),
     (" mega evolution base set ", " mega evolution "),
@@ -44,6 +45,8 @@ const REJECT_WORDS: &[&str] = &[
     "cgc",
     "bgs",
     "graded",
+    "holo",
+    "energy",
     // not real
     "proxy",
     "custom",
@@ -99,6 +102,7 @@ impl Catalog {
             products
                 .into_iter()
                 .map(|p| (normalize(without_code(&p.name)), p))
+                .filter(|(name, _)| name.split_whitespace().count() >= 3)
                 .collect(),
         )
     }
@@ -122,11 +126,21 @@ impl Catalog {
         {
             return Vec::new();
         }
+        if has_pack_count(&title) && !longest.contains(" pack ") {
+            return Vec::new();
+        }
         hits.iter()
             .filter(|(name, _)| name == longest)
             .map(|(_, p)| p)
             .collect()
     }
+}
+
+fn has_pack_count(title: &str) -> bool {
+    title
+        .split_whitespace()
+        .zip(title.split_whitespace().skip(1))
+        .any(|(n, word)| word == "pack" && n.parse::<u32>().is_ok_and(|n| n > 1))
 }
 
 fn without_code(name: &str) -> &str {
@@ -155,6 +169,7 @@ mod tests {
             "Celebrations Elite Trainer Box",
             "Base Set Booster Box",
             "Scarlet & Violet Booster Box",
+            "Reshiram Box",
         ];
         Catalog::new(
             names
@@ -207,6 +222,10 @@ mod tests {
                 "Pokemon TCG Scarlet & Violet Base Set Booster Box 36 Packs (Rip in Seal)",
                 "Scarlet & Violet Booster Box",
             ),
+            (
+                "Pokemon 30th Anniversary Celebrations Elite Trainer Box ETB English Sealed",
+                "30th Celebration Elite Trainer Box",
+            ),
         ];
         for (title, expected) in cases {
             assert_eq!(picked(title), [expected], "{title}");
@@ -234,6 +253,13 @@ mod tests {
         assert_eq!(
             picked("Pokemon Costco 30th Celebration ETB and Booster Bundle"),
             ["30th Celebration Elite Trainer Box"]
+        );
+        // Real: two booster packs, not a bundle.
+        assert!(picked("Pokemon TCG Delta Reign Booster Bundle, 2-Pack, New Sealed").is_empty());
+        // Real: a Chinese display that happens to contain the generic "Reshiram Box".
+        assert!(
+            picked("POKEMON Fire White Display 10 Packs 6 Cards Sealed Reshiram Box Bundle")
+                .is_empty()
         );
     }
 
@@ -270,6 +296,10 @@ mod tests {
                 "protector",
             ),
             ("Pokemon 151C vol.3 China Sealed", "china"),
+            (
+                "Pokemon 30th Celebration ETB Sealed Basic Holo Energy Card 2026 New SEALED",
+                "holo",
+            ),
         ];
         for (title, word) in cases {
             assert_eq!(rejection(title), Some(word), "{title}");

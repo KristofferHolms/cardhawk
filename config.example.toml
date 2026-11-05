@@ -18,6 +18,8 @@ cert_id = "PRD-00000000000000000000000000000000"
 min_discount_pct = 30.0
 # ...and the estimated profit after resale costs is at least this much.
 min_profit_dkk = 50.0
+# Listings further below the reference than this are skipped: so far every one was a wrong match, an empty box or a scam. Remove the line to allow any discount.
+max_discount_pct = 60.0
 # Cardmarket seller fee is percent (check your account type).
 cardmarket_fee_pct = 5.0
 # What it cost you to ship a card to a Cardmarket buyer.
@@ -27,6 +29,8 @@ import_vat_pct = 25.0
 eu_seller_only = false
 # Also alert on graded slabs (PSA, BGS, CGC, SGC) with at least this grade, compared against the raw card's price. Remove the line to skip graded cards.
 min_graded_grade = 9.0
+# Also alert on sealed products (ETBs, booster boxes, boundles, blisters), New condition only.
+sealed = true
 # A raw card's reference price is multiplied by the factor for its eBay condition. Cardmarket's price average all conditions; these are rough guesses.
 [money.condition_factors]
 near_mint = 1.0

@@ -4,6 +4,7 @@ use crate::db::{self, Candidate};
 use crate::ebay::{Condition, Item};
 use crate::matcher::{self, Grade, Grading};
 use crate::money::{self, Deal, Money};
+use crate::sealed::{self, Catalog};
 
 #[derive(Debug)]
 pub struct Alert<'a> {
@@ -89,24 +90,9 @@ pub fn find_deals<'a>(
             continue;
         };
         let prices = db::trend_and_avg30(conn, card.iter().map(|c| c.id_product))?;
-        let Some(reference) =
-            money::reference_eur(&prices).and_then(|eur| rules.to_dkk(eur, "EUR"))
-        else {
-            funnel.no_price += 1;
+        let Some(deal) = new_deal(conn, rules, item, &prices, &mut funnel)? else {
             continue;
         };
-        let Some(cost) = item.cost_dkk(rules) else {
-            funnel.no_cost += 1;
-            continue;
-        };
-        let Some(deal) = rules.deal(cost, reference) else {
-            funnel.not_cheap += 1;
-            continue;
-        };
-        if db::was_alerted(conn, &item.item_id)? {
-            funnel.already_alerted += 1;
-            continue;
-        }
         alerts.push(Alert {
             item,
             card: first.clone(),
@@ -116,6 +102,77 @@ pub fn find_deals<'a>(
         });
     }
     Ok((alerts, funnel))
+}
+
+pub fn find_sealed_deals<'a>(
+    conn: &Connection,
+    rules: &Money,
+    catalog: &Catalog,
+    items: &'a [Item],
+) -> rusqlite::Result<(Vec<Alert<'a>>, Funnel)> {
+    let mut alerts = Vec::new();
+    let mut funnel = Funnel::default();
+    for item in items {
+        if sealed::rejection(&item.title).is_some() {
+            funnel.rejected += 1;
+            continue;
+        }
+        if rules.eu_seller_only && !item.country().is_some_and(money::is_eu) {
+            funnel.non_eu += 1;
+            continue;
+        }
+        let products = catalog.pick(&item.title);
+        let Some(first) = products.first() else {
+            funnel.no_match += 1;
+            continue;
+        };
+        // Sealed products have no 30-day average: trend vs. overall average instead.
+        let prices: Vec<_> = products.iter().map(|p| (p.trend, p.avg)).collect();
+        let Some(deal) = new_deal(conn, rules, item, &prices, &mut funnel)? else {
+            continue;
+        };
+        alerts.push(Alert {
+            item,
+            card: Candidate {
+                card_id: String::new(),
+                name: first.name.clone(),
+                set_name: first.category.clone(),
+                id_product: first.id_product,
+                cm_name: first.name.clone(),
+            },
+            deal,
+            grade: None,
+            condition: None,
+        });
+    }
+    Ok((alerts, funnel))
+}
+
+fn new_deal(
+    conn: &Connection,
+    rules: &Money,
+    item: &Item,
+    prices: &[(Option<f64>, Option<f64>)],
+    funnel: &mut Funnel,
+) -> rusqlite::Result<Option<Deal>> {
+    let Some(reference) = money::reference_eur(prices).and_then(|eur| rules.to_dkk(eur, "EUR"))
+    else {
+        funnel.no_price += 1;
+        return Ok(None);
+    };
+    let Some(cost) = item.cost_dkk(rules) else {
+        funnel.no_cost += 1;
+        return Ok(None);
+    };
+    let Some(deal) = rules.deal(cost, reference) else {
+        funnel.not_cheap += 1;
+        return Ok(None);
+    };
+    if db::was_alerted(conn, &item.item_id)? {
+        funnel.already_alerted += 1;
+        return Ok(None);
+    }
+    Ok(Some(deal))
 }
 
 pub fn with_condition<'a>(
@@ -242,7 +299,7 @@ mod tests {
     #[test]
     fn skips_sellers_outside_eu_when_configured() {
         let conn = db_with_charizard();
-        let mut us = item("Charizard 4/165 Holo Rare NM", "100.00");
+        let mut us = item("Charizard 4/165 Holo Rare NM", "300.00");
         us.item_location = Some(crate::ebay::Location {
             country: Some("US".into()),
         });
@@ -308,6 +365,41 @@ mod tests {
             Funnel {
                 too_played: 2,
                 unknown_condition: 1,
+                ..Default::default()
+            }
+        );
+    }
+    #[test]
+    fn finds_sealed_deals_by_product_name() {
+        let conn = db::open(":memory:").unwrap();
+        let catalog = Catalog::new(vec![db::Sealed {
+            id_product: 903955,
+            name: "Delta Reign Elite Trainer Box".into(),
+            category: "Pokémon Elite Trainer Boxes".into(),
+            trend: Some(90.35),
+            avg: Some(95.37),
+        }]);
+        // Reference: €90.35 * 7.46 = 674.01 DKK.
+        let items = [
+            item(
+                "Pokemon TCG Mega Evolution Delta Reign Etb Sealed",
+                "300.00",
+            ),
+            item("Pokemon TCG Delta Reign ETB English Sealed", "650.00"), // fair price
+            item("Pokemon Delta Reign ETB Japanese Sealed", "100.00"),
+            item("Pokemon Surging Sparks ETB Sealed", "100.00"), // not in catalog
+        ];
+        let (alerts, funnel) = find_sealed_deals(&conn, &rules(), &catalog, &items).unwrap();
+        assert_eq!(alerts.len(), 1);
+        assert_eq!(alerts[0].card.name, "Delta Reign Elite Trainer Box");
+        assert!((alerts[0].deal.reference_dkk - 674.01).abs() < 0.01);
+        assert!((alerts[0].deal.cost_dkk - 320.0).abs() < 0.01);
+        assert_eq!(
+            funnel,
+            Funnel {
+                rejected: 1,
+                no_match: 1,
+                not_cheap: 1,
                 ..Default::default()
             }
         );
