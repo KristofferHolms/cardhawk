@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "createdAt": "2026-11-03T13:38:22+0100",
+  "products": [
+    {"idProduct":903955,"name":"Delta Reign Elite Trainer Box","idCategory":1016,"categoryName":"Pokémon Elite Trainer Boxes","idExpansion":6704,"idMetacard":0,"dateAdded":"2026-08-20 16:58:47"},
+    {"idProduct":903954,"name":"Delta Reign Pokémon Center Elite Trainer Box","idCategory":1016,"categoryName":"Pokémon Elite Trainer Boxes","idExpansion":6704,"idMetacard":0,"dateAdded":"2026-08-20 16:58:22"},
+    {"idProduct":568794,"name":"Evolving Skies Elite Trainer Box [LUJF]","idCategory":1016,"categoryName":"Pokémon Elite Trainer Boxes","idExpansion":4328,"idMetacard":0,"dateAdded":"2021-06-10 18:25:04"},
+    {"idProduct":568795,"name":"Evolving Skies Elite Trainer Box [SEGV]","idCategory":1016,"categoryName":"Pokémon Elite Trainer Boxes","idExpansion":4328,"idMetacard":0,"dateAdded":"2021-06-10 18:25:57"},
+    {"idProduct":719695,"name":"151 Booster Bundle","idCategory":53,"categoryName":"Pokémon Display","idExpansion":5402,"idMetacard":0,"dateAdded":"2023-06-21 16:23:49"},
+    {"idProduct":918518,"name":"CSV10.5C: Black Bolt S-Ch Booster Box","idCategory":53,"categoryName":"Pokémon Display","idExpansion":6928,"idMetacard":0,"dateAdded":"2026-10-21 09:16:39"}
+  ]
+}

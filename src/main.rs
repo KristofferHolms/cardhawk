@@ -92,11 +92,13 @@ async fn run(config: &Config) -> Result<(), Box<dyn Error>> {
         .and_then(|s| s.parse().ok())
         .unwrap_or(0);
     if now.saturating_sub(refreshed) > REFRESH_AFTER_SECS {
-        let (guide, products) = tokio::try_join!(
+        let (guide, products, sealed) = tokio::try_join!(
             cardmarket::fetch_price_guide(&client, cardmarket::POKEMON),
-            cardmarket::fetch_products(&client, cardmarket::POKEMON)
+            cardmarket::fetch_products(&client, cardmarket::POKEMON),
+            cardmarket::fetch_sealed(&client, cardmarket::POKEMON)
         )?;
         db::replace_cardmarket(&mut conn, &guide, &products)?;
+        db::replace_sealed(&mut conn, &sealed)?;
         tcgdex::import_new_sets(&client, &mut conn).await?;
         db::set_state(&conn, "reference_refreshed", &now.to_string())?;
         println!(
