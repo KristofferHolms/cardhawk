@@ -7,7 +7,11 @@ const SEARCH_URL: &str = "https://api.ebay.com/buy/browse/v1/item_summary/search
 const ITEM_URL: &str = "https://api.ebay.com/buy/browse/v1/item";
 
 /// eBay category "Pokémon Individual Cards".
-const POKEMON_SINGLES: &str = "183454";
+pub const POKEMON_SINGLES: &str = "183454";
+
+pub const SEALED_CATEGORIES: [&str; 3] = ["261044", "183456", "183457"];
+pub const SINGLES_FILTER: &str = "deliveryCountry:DK,buyingOptions:{FIXED_PRICE}";
+pub const SEALED_FILTER: &str = "deliveryContry:DK,buyingOptions:{FIXED_PRICE},conditionIds:{1000}";
 /// 200 listings per page; about 750 new listings arrive per hour.
 const PAGE_SIZE: &str = "200";
 /// Safety cap: 10 pages = 2000 listings, a few hours of new listings.
@@ -45,13 +49,15 @@ pub async fn token(client: &reqwest::Client, config: &EbayConfig) -> reqwest::Re
 pub async fn new_listings(
     client: &reqwest::Client,
     token: &str,
+    category: &str,
+    filter: &str,
     since: Option<&str>,
 ) -> reqwest::Result<Vec<Item>> {
     let mut items = Vec::new();
     let mut request = client.get(SEARCH_URL).query(&[
         ("q", "pokemon"),
-        ("category_ids", POKEMON_SINGLES),
-        ("filter", "deliveryCountry:DK,buyingOptions:{FIXED_PRICE}"),
+        ("category_ids", category),
+        ("filter", filter),
         ("sort", "newlyListed"),
         ("limit", PAGE_SIZE),
     ]);

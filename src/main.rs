@@ -6,6 +6,7 @@ mod ebay;
 mod email;
 mod matcher;
 mod money;
+mod sealed;
 mod tcgdex;
 
 use std::error::Error;
@@ -92,11 +93,13 @@ async fn run(config: &Config) -> Result<(), Box<dyn Error>> {
         .and_then(|s| s.parse().ok())
         .unwrap_or(0);
     if now.saturating_sub(refreshed) > REFRESH_AFTER_SECS {
-        let (guide, products) = tokio::try_join!(
+        let (guide, products, sealed) = tokio::try_join!(
             cardmarket::fetch_price_guide(&client, cardmarket::POKEMON),
-            cardmarket::fetch_products(&client, cardmarket::POKEMON)
+            cardmarket::fetch_products(&client, cardmarket::POKEMON),
+            cardmarket::fetch_sealed(&client, cardmarket::POKEMON)
         )?;
         db::replace_cardmarket(&mut conn, &guide, &products)?;
+        db::replace_sealed(&mut conn, &sealed)?;
         tcgdex::import_new_sets(&client, &mut conn).await?;
         db::set_state(&conn, "reference_refreshed", &now.to_string())?;
         println!(
@@ -108,7 +111,14 @@ async fn run(config: &Config) -> Result<(), Box<dyn Error>> {
     // New listings since the newest one we saw last run.
     let token = ebay::token(&client, &config.ebay).await?;
     let since = db::get_state(&conn, "ebay_since")?;
-    let items = ebay::new_listings(&client, &token, since.as_deref()).await?;
+    let items = ebay::new_listings(
+        &client,
+        &token,
+        ebay::POKEMON_SINGLES,
+        ebay::SINGLES_FILTER,
+        since.as_deref(),
+    )
+    .await?;
 
     let (candidates, mut funnel) = deal::find_deals(&conn, &config.money, &items)?;
     // Only cards that look like deals at Near Mint cost a TCGdex and a condition lookup.
@@ -144,6 +154,37 @@ async fn run(config: &Config) -> Result<(), Box<dyn Error>> {
         ));
     }
 
+    // Sealed: one search per category, each with its own cut-off.
+    let mut sealed_items = Vec::new();
+    let mut sealed_since = Vec::new();
+    if config.money.sealed {
+        for category in ebay::SEALED_CATEGORIES {
+            let key = format!("ebay_since_{category}");
+            let since = db::get_state(&conn, &key)?;
+            let found = ebay::new_listings(
+                &client,
+                &token,
+                category,
+                ebay::SEALED_FILTER,
+                since.as_deref(),
+            )
+            .await?;
+            if let Some(newest) = found.first() {
+                sealed_since.push((key, newest.item_creation_date.clone()));
+            }
+            sealed_items.extend(found);
+        }
+    }
+    let catalog = sealed::Catalog::new(if config.money.sealed {
+        db::sealed_products(&conn)?
+    } else {
+        Vec::new()
+    });
+    let (sealed_alerts, sealed_funnel) =
+        deal::find_sealed_deals(&conn, &config.money, &catalog, &sealed_items)?;
+    let sealed_deals = sealed_alerts.len();
+    alerts.extend(sealed_alerts);
+
     if !alerts.is_empty() {
         let body = email::deals_body(&alerts);
         print!("{body}");
@@ -157,11 +198,21 @@ async fn run(config: &Config) -> Result<(), Box<dyn Error>> {
     if let Some(newest) = items.first() {
         db::set_state(&conn, "ebay_since", &newest.item_creation_date)?;
     }
+    for (key, newest) in &sealed_since {
+        db::set_state(&conn, key, newest)?;
+    }
     println!(
         "{} new listings, {} deals ({funnel})",
         items.len(),
-        alerts.len()
+        alerts.len() - sealed_deals
     );
+    if config.money.sealed {
+        println!(
+            "sealed: {} new listings, {sealed_deals} deals ({sealed_funnel})",
+            sealed_items.len()
+        );
+    }
+
     // Working again: the next failure is reported right away.
     db::set_state(&conn, "error_emailed", "0")?;
     Ok(())

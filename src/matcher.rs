@@ -142,7 +142,7 @@ pub fn rejection(title: &str) -> Option<&'static str> {
     None
 }
 
-fn is_multi_quantity(word: &str) -> bool {
+pub fn is_multi_quantity(word: &str) -> bool {
     word.strip_prefix('x')
         .or_else(|| word.strip_suffix('x'))
         .and_then(|n| n.parse::<u32>().ok())
@@ -209,7 +209,7 @@ pub fn attacks_match(attacks: &[String], cardmarket_name: &str) -> bool {
     attacks.iter().all(|a| listed.contains(&normalize(a)))
 }
 
-fn normalize(s: &str) -> String {
+pub fn normalize(s: &str) -> String {
     let mut out = String::with_capacity(s.len() + 2);
     out.push(' ');
     for c in s.chars() {

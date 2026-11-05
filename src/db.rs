@@ -1,7 +1,7 @@
 use rusqlite::{Connection, OptionalExtension, params};
 use std::collections::HashSet;
 
-use crate::cardmarket::{PriceGuideFile, ProductFile};
+use crate::cardmarket::{PriceGuideFile, ProductFile, SealedFile};
 use crate::tcgdex::{Card, Set};
 
 pub fn open(path: &str) -> rusqlite::Result<Connection> {
@@ -21,6 +21,12 @@ pub fn open(path: &str) -> rusqlite::Result<Connection> {
                 avg7            REAL,
                 avg30           REAL,
                 trend_holo      REAL
+            );
+            CREATE TABLE IF NOT EXISTS cm_sealed (
+                id_product      INTEGER PRIMARY KEY,
+                name            TEXT NOT NULL,
+                category        TEXT NOT NULL,
+                id_expansion    INTEGER NOT NULL
             );
             CREATE TABLE IF NOT EXISTS tcgdex_sets (
                 id              TEXT PRIMARY KEY,
@@ -80,6 +86,56 @@ pub fn replace_cardmarket(
         }
     }
     tx.commit()
+}
+
+pub fn replace_sealed(conn: &mut Connection, sealed: &SealedFile) -> rusqlite::Result<()> {
+    let tx = conn.transaction()?;
+    tx.execute("DELETE FROM cm_sealed", [])?;
+    {
+        let mut stmt =
+            tx.prepare(            "INSERT INTO cm_sealed (id_product, name, category, id_expansion) VALUES (?1, ?2, ?3, ?4)",
+        )?;
+        for p in &sealed.products {
+            stmt.execute(params![
+                p.id_product,
+                p.name,
+                p.category_name,
+                p.id_expansion
+            ])?;
+        }
+    }
+    tx.commit()
+}
+
+#[derive(Debug, Clone)]
+pub struct Sealed {
+    pub id_product: u32,
+    pub name: String,
+    pub category: String,
+    pub trend: Option<f64>,
+    pub avg: Option<f64>,
+    pub english_set: bool,
+}
+
+pub fn sealed_products(conn: &Connection) -> rusqlite::Result<Vec<Sealed>> {
+    let mut stmt = conn.prepare(
+        "SELECT s.id_product, s.name, s.category, p.trend, p.avg,
+        EXISTS (SELECT 1 FROM cm_sealed e WHERE e.id_expansion = s.id_expansion
+            AND (e.category = 'Pokémon Elite Trainer Boxes'
+                 OR e.name LIKE '%Booster Bundle%' OR e.name LIKE '%Build & Battle%'))
+     FROM cm_sealed s LEFT JOIN cm_prices p USING (id_product)",
+    )?;
+    stmt.query_map([], |r| {
+        Ok(Sealed {
+            id_product: r.get(0)?,
+            name: r.get(1)?,
+            category: r.get(2)?,
+            trend: r.get(3)?,
+            avg: r.get(4)?,
+            english_set: r.get(5)?,
+        })
+    })?
+    .collect()
 }
 
 pub fn tcgdex_set_ids(conn: &Connection) -> rusqlite::Result<HashSet<String>> {
@@ -346,6 +402,38 @@ mod tests {
 
         let prices = trend_and_avg30(&conn, [271439, 999]).unwrap();
         assert_eq!(prices, [(Some(270.03), None)]);
+    }
+    #[test]
+    fn stores_sealed_products_with_prices() {
+        let sealed: SealedFile = serde_json::from_str(include_str!(
+            "../tests/fixtures/products_nonsingles_sample.json"
+        ))
+        .unwrap();
+        let guide: PriceGuideFile = serde_json::from_str(
+            r#"{"createdAt": "x", "priceGuides": [
+                {"idProduct": 903955, "trend": 90.35, "avg": 95.37}
+            ]}"#,
+        )
+        .unwrap();
+        let products: ProductFile =
+            serde_json::from_str(r#"{"createdAt": "x", "products": []}"#).unwrap();
+        let mut conn = open(":memory:").unwrap();
+        replace_cardmarket(&mut conn, &guide, &products).unwrap();
+        replace_sealed(&mut conn, &sealed).unwrap();
+        replace_sealed(&mut conn, &sealed).unwrap(); // daily refresh replaces, not duplicates
+
+        let all = sealed_products(&conn).unwrap();
+        assert_eq!(all.len(), 6);
+        let etb = all.iter().find(|s| s.id_product == 903955).unwrap();
+        assert_eq!(etb.name, "Delta Reign Elite Trainer Box");
+        assert_eq!(etb.category, "Pokémon Elite Trainer Boxes");
+        assert_eq!((etb.trend, etb.avg), (Some(90.35), Some(95.37)));
+        // Not in the price guide: no prices.
+        let unpriced = all.iter().find(|s| s.id_product != 903955).unwrap();
+        assert_eq!((unpriced.trend, unpriced.avg), (None, None));
+        assert!(etb.english_set);
+        let chinese = all.iter().find(|s| s.id_product == 918518).unwrap();
+        assert!(!chinese.english_set);
     }
     #[test]
     fn remembers_alerts_and_state() {
