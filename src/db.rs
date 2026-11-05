@@ -140,7 +140,11 @@ pub fn cards_by_number(
         AND ltrim(upper(c.local_id), '0') = ltrim(upper(?1), '0')
         -- A product mapped to several cards can't tell us which card it prices.
         AND (SELECT COUNT(DISTINCT x.card_id) FROM tcgdex_cards x
-             WHERE x.id_product = c.id_product) = 1",
+             WHERE x.id_product = c.id_product) = 1
+             AND NOT EXISTS (SELECT 1 FROM tcgdex_cards t
+             JOIN cm_products tp ON tp.id_product = t.id_product
+             WHERE t.set_id = c.set_id AND t.card_id <> c.card_id AND tp.name = p.name
+             AND (upper(c.local_id) GLOB 'H[0-9]*' OR upper(t.local_id) GLOB 'H[0-9]*'))",
     )?;
     stmt.query_map(params![number, total], |r| {
         Ok(Candidate {
@@ -287,6 +291,49 @@ mod tests {
         assert!(cards_by_number(&conn, "4", 102).unwrap().is_empty());
         assert!(cards_by_number(&conn, "40", 165).unwrap().is_empty());
     }
+    #[test]
+    fn skips_cards_with_a_holo_twin() {
+        // Real: Aquapolis Blissey 6 and H6, products 275062 and 275078.
+        let set: Set = serde_json::from_str(
+            r#"{"id": "ecard2", "name": "Aquapolis", "serie": {"id": "ecard"},
+                "cardCount": {"official": 147}, "cards": []}"#,
+        )
+        .unwrap();
+        let card = |id: &str, local: &str, product: u32| -> Card {
+            serde_json::from_value(serde_json::json!({
+                "id": id, "localId": local, "name": "Blissey",
+                "thirdParty": {"cardmarket": product}
+            }))
+            .unwrap()
+        };
+        let cards = [
+            card("ecard2-6", "6", 275062),
+            card("ecard2-H06", "H06", 275078),
+        ];
+        let mut conn = open(":memory:").unwrap();
+        insert_tcgdex_set(&mut conn, &set, &cards).unwrap();
+
+        let guide: PriceGuideFile =
+            serde_json::from_str(r#"{"createdAt": "x", "priceGuides": []}"#).unwrap();
+        let products: ProductFile = serde_json::from_str(
+            r#"{"createdAt": "x", "products": [
+                {"idProduct": 275062, "name": "Blissey [Happy Healing | Smash Bomber]", "idExpansion": 1, "idMetacard": 1},
+                {"idProduct": 275078, "name": "Blissey [Happy Healing | Smash Bomber]", "idExpansion": 1, "idMetacard": 1}
+            ]}"#,
+        )
+        .unwrap();
+        replace_cardmarket(&mut conn, &guide, &products).unwrap();
+        assert!(cards_by_number(&conn, "6", 147).unwrap().is_empty());
+
+        // Different Cardmarket names: not twins, so the card is found.
+        conn.execute(
+            "UPDATE cm_products SET name = 'Blissey [Other]' WHERE id_product = 275078",
+            [],
+        )
+        .unwrap();
+        assert_eq!(cards_by_number(&conn, "6", 147).unwrap().len(), 1);
+    }
+
     #[test]
     fn looks_up_prices_and_skips_unknown_products() {
         let guide: PriceGuideFile =
