@@ -378,6 +378,7 @@ mod tests {
             category: "Pokémon Elite Trainer Boxes".into(),
             trend: Some(90.35),
             avg: Some(95.37),
+            english_set: true,
         }]);
         // Reference: €90.35 * 7.46 = 674.01 DKK.
         let items = [
@@ -386,7 +387,7 @@ mod tests {
                 "300.00",
             ),
             item("Pokemon TCG Delta Reign ETB English Sealed", "650.00"), // fair price
-            item("Pokemon Delta Reign ETB Japanese Sealed", "100.00"),
+            item("Pokemon Delta Reign ETB German Sealed", "100.00"),
             item("Pokemon Surging Sparks ETB Sealed", "100.00"), // not in catalog
         ];
         let (alerts, funnel) = find_sealed_deals(&conn, &rules(), &catalog, &items).unwrap();

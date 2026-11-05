@@ -25,7 +25,8 @@ pub fn open(path: &str) -> rusqlite::Result<Connection> {
             CREATE TABLE IF NOT EXISTS cm_sealed (
                 id_product      INTEGER PRIMARY KEY,
                 name            TEXT NOT NULL,
-                category        TEXT NOT NULL
+                category        TEXT NOT NULL,
+                id_expansion    INTEGER NOT NULL
             );
             CREATE TABLE IF NOT EXISTS tcgdex_sets (
                 id              TEXT PRIMARY KEY,
@@ -92,9 +93,15 @@ pub fn replace_sealed(conn: &mut Connection, sealed: &SealedFile) -> rusqlite::R
     tx.execute("DELETE FROM cm_sealed", [])?;
     {
         let mut stmt =
-            tx.prepare("INSERT INTO cm_sealed (id_product, name, category) VALUES (?1, ?2, ?3)")?;
+            tx.prepare(            "INSERT INTO cm_sealed (id_product, name, category, id_expansion) VALUES (?1, ?2, ?3, ?4)",
+        )?;
         for p in &sealed.products {
-            stmt.execute(params![p.id_product, p.name, p.category_name])?;
+            stmt.execute(params![
+                p.id_product,
+                p.name,
+                p.category_name,
+                p.id_expansion
+            ])?;
         }
     }
     tx.commit()
@@ -107,11 +114,16 @@ pub struct Sealed {
     pub category: String,
     pub trend: Option<f64>,
     pub avg: Option<f64>,
+    pub english_set: bool,
 }
 
 pub fn sealed_products(conn: &Connection) -> rusqlite::Result<Vec<Sealed>> {
     let mut stmt = conn.prepare(
-        "SELECT s.id_product, s.name, s.category, p.trend, p.avg FROM cm_sealed s LEFT JOIN cm_prices p USING (id_product)"
+        "SELECT s.id_product, s.name, s.category, p.trend, p.avg,
+        EXISTS (SELECT 1 FROM cm_sealed e WHERE e.id_expansion = s.id_expansion
+            AND (e.category = 'Pokémon Elite Trainer Boxes'
+                 OR e.name LIKE '%Booster Bundle%' OR e.name LIKE '%Build & Battle%'))
+     FROM cm_sealed s LEFT JOIN cm_prices p USING (id_product)",
     )?;
     stmt.query_map([], |r| {
         Ok(Sealed {
@@ -120,6 +132,7 @@ pub fn sealed_products(conn: &Connection) -> rusqlite::Result<Vec<Sealed>> {
             category: r.get(2)?,
             trend: r.get(3)?,
             avg: r.get(4)?,
+            english_set: r.get(5)?,
         })
     })?
     .collect()
@@ -418,6 +431,9 @@ mod tests {
         // Not in the price guide: no prices.
         let unpriced = all.iter().find(|s| s.id_product != 903955).unwrap();
         assert_eq!((unpriced.trend, unpriced.avg), (None, None));
+        assert!(etb.english_set);
+        let chinese = all.iter().find(|s| s.id_product == 918518).unwrap();
+        assert!(!chinese.english_set);
     }
     #[test]
     fn remembers_alerts_and_state() {

@@ -42,6 +42,7 @@ pub struct SealedProduct {
     pub id_product: u32,
     pub name: String,
     pub category_name: String,
+    pub id_expansion: u32,
 }
 
 #[derive(Debug, Deserialize)]

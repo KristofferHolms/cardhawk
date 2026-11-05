@@ -16,6 +16,58 @@ const ALIASES: &[(&str, &str)] = &[
     (" mega evolution base set ", " mega evolution "),
 ];
 
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Language {
+    English,
+    Japanese,
+    Chinese,
+    Korean,
+}
+
+/// The language a title names; English when none.
+fn title_language(normalized: &str) -> Language {
+    for word in normalized.split_whitespace() {
+        match word {
+            "japanese" | "japan" | "jp" | "jpn" | "jap" | "japanisch" => return Language::Japanese,
+            "chinese" | "china" | "simplified" => return Language::Chinese,
+            "korean" | "korea" | "kor" => return Language::Korean,
+            _ => {}
+        }
+    }
+    Language::English
+}
+
+/// Cardmarket marks Chinese and Korean products in the name; Japanese sets have
+/// their own names ("Terastal Festival ex") and no English-only products.
+fn product_language(p: &Sealed) -> Language {
+    let words: Vec<String> = normalize(&p.name)
+        .split_whitespace()
+        .map(String::from)
+        .collect();
+    let has = |w: &str| words.iter().any(|x| x == w);
+    if has("chinese")
+        || p.name.contains("S-Ch")
+        || p.name.contains("T-Ch")
+        || set_code(&p.name).is_some_and(|c| c.ends_with('C'))
+    {
+        Language::Chinese
+    } else if has("korean") {
+        Language::Korean
+    } else if has("jp") || has("japanese") || !p.english_set {
+        // ponytail: vintage English sets (no ETBs back then) count as Japanese too;
+        // max_discount_pct stops the worst mixups.
+        Language::Japanese
+    } else {
+        Language::English
+    }
+}
+
+/// Sellers of Japanese products often leave "Japanese" out; Japanese names are
+/// unique, so an English title may match them. The other way round it may not.
+fn compatible(title: Language, product: Language) -> bool {
+    title == product || (title == Language::English && product == Language::Japanese)
+}
+
 const REJECT_WORDS: &[&str] = &[
     // not one whole, sealed product
     "case",
@@ -30,6 +82,9 @@ const REJECT_WORDS: &[&str] = &[
     "damaged",
     "dented",
     "crushed",
+    "presale",
+    "preorder",
+    "pre",
     "lot",
     "lots",
     "mystery",
@@ -53,17 +108,6 @@ const REJECT_WORDS: &[&str] = &[
     "fake",
     "replica",
     // not English
-    "japanese",
-    "japan",
-    "jp",
-    "jpn",
-    "jap",
-    "japanisch",
-    "chinese",
-    "china",
-    "simplified",
-    "korean",
-    "kor",
     "german",
     "deutsch",
     "de",
@@ -94,15 +138,19 @@ pub fn rejection(title: &str) -> Option<&'static str> {
     None
 }
 
-pub struct Catalog(Vec<(String, Sealed)>);
+pub struct Catalog(Vec<(String, Language, Sealed)>);
 
 impl Catalog {
     pub fn new(products: Vec<Sealed>) -> Self {
         Catalog(
             products
                 .into_iter()
-                .map(|p| (normalize(without_code(&p.name)), p))
-                .filter(|(name, _)| name.split_whitespace().count() >= 3)
+                .map(|p| {
+                    let name = normalize(without_code(without_set_code(&p.name)));
+                    (name, product_language(&p), p)
+                })
+                // Too generic to find in a title: "Reshiram Box", "Lucario Tin".
+                .filter(|(name, _, _)| name.split_whitespace().count() >= 3)
                 .collect(),
         )
     }
@@ -112,10 +160,12 @@ impl Catalog {
         for (from, to) in ALIASES {
             title = title.replace(from, to);
         }
-        let hits: Vec<&(String, Sealed)> = self
+        let language = title_language(&title);
+        let hits: Vec<(&String, &Sealed)> = self
             .0
             .iter()
-            .filter(|(name, _)| title.contains(name.as_str()))
+            .filter(|(name, lang, _)| compatible(language, *lang) && title.contains(name.as_str()))
+            .map(|(name, _, p)| (name, p))
             .collect();
         let Some(longest) = hits.iter().map(|(name, _)| name).max_by_key(|n| n.len()) else {
             return Vec::new();
@@ -131,7 +181,7 @@ impl Catalog {
         }
         hits.iter()
             .filter(|(name, _)| name == longest)
-            .map(|(_, p)| p)
+            .map(|(_, p)| *p)
             .collect()
     }
 }
@@ -141,6 +191,22 @@ fn has_pack_count(title: &str) -> bool {
         .split_whitespace()
         .zip(title.split_whitespace().skip(1))
         .any(|(n, word)| word == "pack" && n.parse::<u32>().is_ok_and(|n| n > 1))
+}
+
+/// Chinese products start with a set code: "CSV10C: Chasing Glory Together Booster Box".
+fn set_code(name: &str) -> Option<&str> {
+    let (code, _) = name.split_once(": ")?;
+    let is_code = !code.contains(' ')
+        && code.bytes().any(|b| b.is_ascii_digit())
+        && code.bytes().any(|b| b.is_ascii_alphabetic());
+    is_code.then_some(code)
+}
+
+fn without_set_code(name: &str) -> &str {
+    match set_code(name) {
+        Some(code) => &name[code.len() + 2..],
+        None => name,
+    }
 }
 
 fn without_code(name: &str) -> &str {
@@ -155,32 +221,39 @@ mod tests {
     use super::*;
 
     fn catalog() -> Catalog {
-        let names = [
-            "Delta Reign Elite Trainer Box",
-            "Delta Reign Pokémon Center Elite Trainer Box",
-            "Delta Reign Booster Bundle",
-            "Delta Reign Booster",
-            "Pitch Black Elite Trainer Box",
-            "Pitch Black Pokémon Center Elite Trainer Box",
-            "Evolving Skies Elite Trainer Box [LUJF]",
-            "Evolving Skies Elite Trainer Box [SEGV]",
-            "30th Celebration Elite Trainer Box",
-            "30th Celebration Booster Bundle",
-            "Celebrations Elite Trainer Box",
-            "Base Set Booster Box",
-            "Scarlet & Violet Booster Box",
-            "Reshiram Box",
+        // (name, english_set)
+        let products = [
+            ("Delta Reign Elite Trainer Box", true),
+            ("Delta Reign Pokémon Center Elite Trainer Box", true),
+            ("Delta Reign Booster Bundle", true),
+            ("Delta Reign Booster", true),
+            ("Pitch Black Elite Trainer Box", true),
+            ("Pitch Black Pokémon Center Elite Trainer Box", true),
+            ("Evolving Skies Elite Trainer Box [LUJF]", true),
+            ("Evolving Skies Elite Trainer Box [SEGV]", true),
+            ("30th Celebration Elite Trainer Box", true),
+            ("30th Celebration Booster Bundle", true),
+            ("Celebrations Elite Trainer Box", true),
+            ("Base Set Booster Box", false),
+            ("Scarlet & Violet Booster Box", true),
+            ("Reshiram Box", false),
+            ("Surging Sparks Booster Box", true),
+            ("Mega Brave Booster Box", false),
+            ("Terastal Festival ex Booster Box", false),
+            ("CSV10C: Chasing Glory Together Booster Box", false),
+            ("Korean Terastal Festival ex Binder Set", false),
         ];
         Catalog::new(
-            names
+            products
                 .iter()
                 .enumerate()
-                .map(|(i, name)| Sealed {
+                .map(|(i, &(name, english_set))| Sealed {
                     id_product: i as u32,
                     name: name.to_string(),
                     category: String::new(),
                     trend: None,
                     avg: None,
+                    english_set,
                 })
                 .collect(),
         )
@@ -264,16 +337,37 @@ mod tests {
     }
 
     #[test]
+    fn asian_titles_match_only_products_in_their_language() {
+        // Japanese sets have their own names, with or without "Japanese" in the title.
+        assert_eq!(
+            picked("Pokemon Card Game Mega Brave Booster Box M1L Japanese Sealed"),
+            ["Mega Brave Booster Box"]
+        );
+        assert_eq!(
+            picked("Pokemon Terastal Festival ex Booster Box sv8a"),
+            ["Terastal Festival ex Booster Box"]
+        );
+        // A Japanese box named after its English counterpart must not get the English price.
+        assert!(picked("Pokemon Japanese Surging Sparks Booster Box Sealed").is_empty());
+        // Chinese: found without the set code, and only by a Chinese title.
+        assert_eq!(
+            picked("Pokemon Simplified Chinese Chasing Glory Together Booster Box CSV10C"),
+            ["CSV10C: Chasing Glory Together Booster Box"]
+        );
+        assert!(picked("Pokemon Chasing Glory Together Booster Box").is_empty());
+        assert_eq!(
+            picked("Pokemon Korean Terastal Festival ex Binder Set Sealed"),
+            ["Korean Terastal Festival ex Binder Set"]
+        );
+    }
+
+    #[test]
     fn rejects_listings_that_are_not_one_sealed_english_product() {
         // Real eBay titles (2026-11-05).
         let cases = [
             (
                 "Pokemon TCG Zarude MEP 088 Pitch Black ETB Promo Holo Factory Sealed",
                 "promo",
-            ),
-            (
-                "Pokemon TCG Premium Trainer Box Set MEGA Brave Japanese Sealed New",
-                "japanese",
             ),
             (
                 "PARADOSSO TEMPORALE BOX ITALIAN 36 ENVELOPES NEW SEALED POKEMON SCARLET VIOLET",
@@ -295,10 +389,13 @@ mod tests {
                 "Pokemon Elite Trainer Box ETB Protector Plastic Case PET UV Resistant LOT 10x",
                 "protector",
             ),
-            ("Pokemon 151C vol.3 China Sealed", "china"),
             (
                 "Pokemon 30th Celebration ETB Sealed Basic Holo Energy Card 2026 New SEALED",
                 "holo",
+            ),
+            (
+                "** PRESALE ** 30th Anniversary Pokemon Center ETB",
+                "presale",
             ),
         ];
         for (title, word) in cases {
